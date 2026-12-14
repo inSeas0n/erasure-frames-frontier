@@ -1,30 +1,10 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=0.92in]{geometry}
-\usepackage{lmodern}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs,array}
-\usepackage{hyperref}
-\usepackage{xcolor}
-\usepackage{microtype}
-\emergencystretch=1.5em
-% Map 9pt footnote-size math to 8pt so all offline Latin Modern math glyphs resolve cleanly
-\DeclareMathSizes{9}{8}{6}{5}
+\documentclass[10pt]{article}
+\usepackage{jdendres-report}
 
 \hypersetup{
-  colorlinks=true,
-  linkcolor=blue!60!black,
-  citecolor=green!45!black,
-  urlcolor=blue!65!black,
   pdftitle={Erasure-Robust Measurement Frames: Grassmannian Projection Ceilings, Tightness Breaking, Exact Algebraic Optima, Lean 4 Certificates, and Quantized Erasure Phase Diagrams},
   pdfauthor={Jordan D. Endres}
 }
-
-\newtheorem{theorem}{Theorem}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{lemma}[theorem]{Lemma}
-\theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -35,33 +15,38 @@
 \newcommand{\Vmin}{V_{\min}}
 \newcommand{\Phit}{\widetilde{\Phi}}
 
-\title{\textbf{Erasure-Robust Measurement Frames:}\\
-\large Grassmannian Projection Ceilings, Tightness Breaking, Exact Algebraic Optima,\\
-Init-Only Lean 4 Certificates, and Quantized Erasure Phase Diagrams}
-
-\author{Jordan D.\ Endres\\
-\small Independent Researcher \quad $\cdot$ \quad \texttt{jdendres93@gmail.com}\\
-\small ORCID: \href{https://orcid.org/0009-0007-1081-324X}{0009-0007-1081-324X} \quad $\cdot$ \quad \url{https://jordanendres.com}}
-
-\date{December 14, 2026}
+\jdCategory{DISCRETE GEOMETRY \& FORMAL VERIFICATION}
+\jdVersion{v1.0.0}
+\jdDate{December 14, 2026}
+\jdRunningTitle{Erasure-Robust Measurement Frames (P65)}
+\jdTitle{Erasure-Robust Measurement Frames: Grassmannian Projection Ceilings, Tightness Breaking, Exact Algebraic Optima, Init-Only Lean~4 Certificates, and Quantized Erasure Phase Diagrams}
+\jdRepo{https://github.com/inSeas0n/erasure-frames-frontier}{github.com/inSeas0n/erasure-frames-frontier}
+\jdDoi{https://doi.org/10.5281/zenodo.25201451}{10.5281/zenodo.25201451}
+\jdWeb{https://jordanendres.com/papers/erasure-frames-frontier}{jordanendres.com/papers/erasure-frames-frontier}
 
 \begin{document}
-\maketitle
+\jdMakeTitle
 
-\begin{abstract}
+\begin{jdabstract}
+\fontsize{7.95}{10.55}\selectfont
 We study the extremal volume-robustness problem for $n$ unit-norm measurement directions in $\R^d$ (MinMax Arena \texttt{P65}):
+\vspace{-4pt}
 \[
 \Vmin(d,n) \;=\; \max_{v_1,\dots,v_n \in S^{d-1}} \min_{|S|=d} \det(V_S^\top V_S),
 \]
+\vspace{-4pt}
 which governs worst-case signal reconstruction under maximal $(n-d)$-channel erasures.
 Our work advances this frontier across three pillars:
-\begin{enumerate}
+\begin{enumerate}[leftmargin=1.4em,itemsep=1.2pt,topsep=1.5pt]
   \item \textbf{Analytic Theory and Init-Only Lean 4.36.0 Kernel Verification:} We introduce the scale-invariant Grassmannian volume-ratio invariant $\Phit(d,n)$ (Eq.~\eqref{eq:phitilde}) and prove the \emph{Universal Grassmannian Volume-Ratio Monotonicity Tower}: $\Phit(d,n)=\Phit(n-d,n)$, $\Phit(d,n)\le\Phit(d-1,n-1)$, and $\Phit(d,n)\le\Phit(d,n-1)$. Combined with the exact rank-$2$ evaluation $\Phit(2,k)=\frac{2(k-1)}{k}\sin^2(\pi/k)$, this sharpens Cauchy--Binet by up to $8.14\times$, globally solves the infinite family $(d,d+2)$ for all $d\ge 2$, and gives a zero-enumeration proof for the $(3,6)$ icosahedron ETF. We further prove a John/Forster weighted-tightness KKT characterization ($\sum_j c_j v_j v_j^\top = I_d$, with weighted Naimark self-duality iff $c_j\in\{c,1-c\}$), a bi-Lipschitz equivalence to the $(d-1)$-dimensional Heilbronn simplex problem giving $\Vmin(d,n)=\Omega((\log n)^2/n^{2d-2})$ vs.\ $\Theta(n^{-d(d-1)})$ for Vandermonde frames, and the \emph{Petersen $(5,10)$ ETF Catastrophe} ($90/252$ exact zero $5$-minors). All core combinatorial, Pl\"ucker, golden-ratio $5$-cycle, Petersen, and exact algebraic witness theorems ($29$ theorems plus $6$ paired failing negative controls) are formally verified in Init-only Lean~4.36.0 with zero Mathlib and zero \texttt{sorryAx}.
   \item \textbf{Exact Algebraic Optima and \texttt{sm\_89} CUDA Frontier:} Using a zero-toolkit NVRTC~13.0 FP64 Riemannian L-BFGS engine paired with Clarabel Levenberg--Marquardt minimax SQP across $20$ instances (all $11$ live \texttt{P65} benchmarks plus $9$ extended instances), we discover that $14$ of $20$ instances---including every open \texttt{P65} instance---strictly break uniform tightness ($V V^\top \neq \frac{n}{d}I_d$), by up to $+24.56\%$ on $(5,12)$ and $+22.70\%$ on $(4,7)$. We derive brand-new closed-form algebraic constructions for two open benchmarks: $\Vmin(5,12) = 729\sqrt{5}(13-3\sqrt{13})/549250$ (degree-$4$ biquadratic, $126$ exact active $5$-tuples) and $\Vmin(4,14) = (3229955 + 1518474 z - 3294898 z^2)/16384$ in $\Q(\cos\frac{2\pi}{7})$ (cubic cyclotomic, $42$ exact active $4$-tuples), determine the open continuous optimum $\Vmin(3,8)$ to $240$ digits, certify all $70$ minors of the $(4,8)$ Clifford FUNTF in Lean~4, and establish a new open-frontier record on $(5,14)$ of $0.000588357675$ ($+1.60\%$ over the prior live record $0.000579079602$) via a $[4,4,4,1,1]$ projective $C_4$ representation.
   \item \textbf{Dual-Regime Quantized Erasure Phase Diagram:} On $256$ real $768$-dimensional \texttt{embeddinggemma-2} vectors under $2$- to $8$-bit quantization and $e=1\dots n-d$ erasures, volume-optimal frames paired with analytical Bennett Wiener MMSE decoding reduce $4$-bit random erasure MSE by $1.94\times$--$3.47\times$ over coherence-optimal and Vandermonde frames ($n_{\text{boot}}=5{,}000$ clustered $95\%$ CIs) and raise end-to-end $768$-dim retrieval \texttt{Recall@5} by $+7.1\%$ to $+13.5\%$ at maximal erasure, while revealing an honest tradeoff favoring uniform tightness at low erasure count and extreme $2$-bit SNR.
 \end{enumerate}
-\end{abstract}
+\end{jdabstract}
 
+\jdkpistrip{29 Lean 4 Proofs}{Init-only (0 sorry) \textperiodcentered\ 6 neg}{+1.60\% (5,14) Record}{0.000588357675 \textperiodcentered\ {[4,4,4,1,1]} $C_4$}{14/20 Break Tightness}{Up to +24.56\% vs FUNTF}{1.94--3.47$\times$ Less MSE}{4-bit MMSE \textperiodcentered\ +7.1--13.5\% R@5}
+
+\newpage
 \noindent\textbf{Code, Lean 4 Proofs, and Archival Artifacts.} All Lean~4.36.0 proofs, CUDA/Python solvers, $20$-instance frame witnesses, and Pillar~III phase-diagram data are archived at \url{https://github.com/inSeas0n/erasure-frames-frontier} (Zenodo DOI: \href{https://doi.org/10.5281/zenodo.25201451}{10.5281/zenodo.25201451}; Concept DOI: \href{https://doi.org/10.5281/zenodo.25201450}{10.5281/zenodo.25201450}).
 
 \noindent\textbf{AI-Assistance Disclosure.} Computational tooling, symbolic derivations, Lean~4 formalization, and manuscript drafting were assisted by Gemini~4 Neon~xHigh; all mathematical proofs, exact algebraic identities, Lean~4 kernel verdicts, and empirical benchmarks were independently verified and audited by the human author.
@@ -279,6 +264,7 @@ Table~\ref{tab:frontier} summarizes all $20$ instances solved by our \texttt{sm\
 \setlength{\tabcolsep}{4.2pt}
 \begin{tabular}{@{}lrrrrrrc@{}}
 \toprule
+\jdheadrow
 $(d,n)$ & $\Vmin$ (UNC) & $\Vmin^{\text{FUNTF}}$ & Gain & Tower UB & $\Vmin$/Tower & Act. & Orbits \\
 \midrule
 $(3,5)$ & $0.255919631713$ & $0.2559196317$ & $0.00\%$ & $0.25591963$ & $100.0\%$ & $5$ & $[5]$ \\
@@ -317,6 +303,7 @@ To quantify the practical value of volume-optimal frames beyond abstract geometr
 \setlength{\tabcolsep}{2.4pt}
 \begin{tabular}{@{}llrrrrr@{}}
 \toprule
+\jdheadrow
 Case ($e$) & Metric & \texttt{p65\_opt} & \texttt{p65\_funtf} & \texttt{p60\_etf} & \texttt{vanderm.} & \texttt{random} \\
 \midrule
 $(3,8)$ ($5$)
@@ -347,12 +334,14 @@ $(5,14)$ ($9$)
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:pillar3} exposes a sharp, honest dual-regime phase diagram:
-\begin{itemize}
+\begin{jdcallout}{Honest Regime Boundaries \& Tightness Tradeoff}
+Table~\ref{tab:pillar3} exposes a sharp dual-regime phase diagram with explicit boundaries:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]
   \item \textbf{Low Erasures ($e \le 2$):} Tight coherence-optimal frames (\texttt{p60\_etf} and \texttt{p65\_funtf}) hold a slight edge ($\sim 2$--$5\%$), consistent with Holmes--Paulsen theory.
   \item \textbf{High/Maximal Erasures ($e \in \{n-d-1, n-d\}$) at $4$-bit+ SNR:} Coherence-optimal frames collapse into singular or near-singular subframes ($35.7\%$ exact failure on $(5,10)$, $w_{\text{amp}} > 10^{10}$ on $(3,8), (5,12), (5,14)$) and Vandermonde conditioning explodes by $10^3\times$--$10^5\times$. Both \texttt{p65\_opt} and \texttt{p65\_funtf} maintain $0\%$ failure, cutting $4$-bit random-erasure MSE by $1.94\times$--$3.47\times$ and improving $768$-dim retrieval \texttt{Recall@5} by $+7.1\%$ to $+13.5\%$.
   \item \textbf{Extreme Low SNR ($2$-bit) and Tightness vs.\ Minimax Tradeoff:} Under unregularized LS, $2$-bit noise amplifies strongly on near-active full-rank subframes ($6.07$ MSE on $(5,10)$); analytical Bennett Wiener MMSE reduces this $20.8\times$ to $0.292$, restoring \texttt{p65\_opt}'s lead on $(3,8)$, $(5,10)$, and $(5,14)$. Conversely, while tightness-breaking \texttt{p65\_opt} always wins worst-case adversarial conditioning ($189.1$ vs.\ $190.8$ on $(5,10)$; $2752$ vs.\ $3126$ on $(5,14)$), uniformly tight \texttt{p65\_funtf} slightly improves average-case random-dropout MMSE on high-redundancy $(5,14)$ ($0.944\times$ [$0.894, 0.996$]), quantifying the exact practical price of breaking tightness.
 \end{itemize}
+\end{jdcallout}
 
 \begin{thebibliography}{99}
 \bibitem{alexeev2012} B.\ Alexeev, J.\ Cahill, and D.\ G.\ Mixon, \emph{Full spark frames}, J.\ Fourier Anal.\ Appl.\ \textbf{18} (2012), 1167--1194, arXiv:1110.3548.
