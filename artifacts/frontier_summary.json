@@ -1,0 +1,2603 @@
+[
+  {
+    "d": 3,
+    "n": 5,
+    "is_p65_live": false,
+    "elapsed_sec": 0.29,
+    "live_p65_score": null,
+    "unconstrained": {
+      "d": 3,
+      "n": 5,
+      "num_subsets": 10,
+      "min_vol": 0.2559196317129825,
+      "max_vol": 0.6700062942129438,
+      "ratio_max_min": 2.6180339887498953,
+      "cauchy_binet_ub": 0.4629629629629631,
+      "rank2_ub": 0.2559196317129825,
+      "tower_ub": 0.2559196317129825,
+      "tower_source": "Rank-2 gamma(5)",
+      "ratio_to_cb": 0.552786404500042,
+      "ratio_to_tower": 1.0,
+      "active_count": 5,
+      "active_support_count": 5,
+      "kkt_residual": 1.819247140317697e-13,
+      "john_weights": [
+        0.6,
+        0.6,
+        0.6,
+        0.6,
+        0.6
+      ],
+      "john_weight_spread": 2.220446049250313e-16,
+      "john_identity_err": 4.590029883144618e-13,
+      "frame_op_eigs": [
+        1.6666666667,
+        1.6666666667,
+        1.6666666667
+      ],
+      "uniform_tightness_err": 7.649897661393993e-13,
+      "is_uniform_tight": true,
+      "abs_ip_clusters": [
+        {
+          "value": 0.2060113296,
+          "count": 5
+        },
+        {
+          "value": 0.5393446629,
+          "count": 5
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.2559196317,
+          "count": 5
+        },
+        {
+          "value": 0.6700062942,
+          "count": 5
+        }
+      ],
+      "sqp_accepted_steps": 1
+    },
+    "orbit_partition": [
+      5
+    ],
+    "distinct_polished_basins": [
+      0.255919631713
+    ],
+    "funtf_min_vol": 0.2559196317129825,
+    "funtf_tight_err": 7.649897661393993e-13,
+    "tightness_breaking_gain_pct": 0.0,
+    "breaks_uniform_tightness": false,
+    "quantized_9dec_score_1e18": 255919631615577400,
+    "quantized_9dec_score_float": 0.2559196316155774
+  },
+  {
+    "d": 3,
+    "n": 6,
+    "is_p65_live": true,
+    "elapsed_sec": 0.37,
+    "live_p65_score": 0.22111456180001685,
+    "unconstrained": {
+      "d": 3,
+      "n": 6,
+      "num_subsets": 20,
+      "min_vol": 0.22111456180001682,
+      "max_vol": 0.5788854381999838,
+      "ratio_max_min": 2.618033988749898,
+      "cauchy_binet_ub": 0.4,
+      "rank2_ub": 0.22111456180001682,
+      "tower_ub": 0.22111456180001682,
+      "tower_source": "Rank-2 gamma(5)",
+      "ratio_to_cb": 0.552786404500042,
+      "ratio_to_tower": 1.0,
+      "active_count": 10,
+      "active_support_count": 10,
+      "kkt_residual": 1.5677188512641073e-16,
+      "john_weights": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "john_weight_spread": 3.3306690738754696e-16,
+      "john_identity_err": 5.539084474849569e-16,
+      "frame_op_eigs": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "uniform_tightness_err": 6.401996854734494e-16,
+      "is_uniform_tight": true,
+      "abs_ip_clusters": [
+        {
+          "value": 0.4472135955,
+          "count": 15
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.2211145618,
+          "count": 10
+        },
+        {
+          "value": 0.5788854382,
+          "count": 10
+        }
+      ]
+    },
+    "orbit_partition": [
+      6
+    ],
+    "distinct_polished_basins": [
+      0.2211145618
+    ],
+    "funtf_min_vol": 0.22111456180001682,
+    "funtf_tight_err": 6.401996854734494e-16,
+    "tightness_breaking_gain_pct": 0.0,
+    "breaks_uniform_tightness": false,
+    "quantized_9dec_score_1e18": 221114561581317992,
+    "quantized_9dec_score_float": 0.22111456158131798
+  },
+  {
+    "d": 4,
+    "n": 6,
+    "is_p65_live": false,
+    "elapsed_sec": 0.43,
+    "live_p65_score": null,
+    "unconstrained": {
+      "d": 4,
+      "n": 6,
+      "num_subsets": 15,
+      "min_vol": 0.14062500000000006,
+      "max_vol": 0.5625000000000003,
+      "ratio_max_min": 4.000000000000001,
+      "cauchy_binet_ub": 0.3375,
+      "rank2_ub": 0.14062499999999997,
+      "tower_ub": 0.14062499999999997,
+      "tower_source": "Rank-2 gamma(6)",
+      "ratio_to_cb": 0.4166666666666668,
+      "ratio_to_tower": 1.0000000000000007,
+      "active_count": 6,
+      "active_support_count": 6,
+      "kkt_residual": 5.57278980075299e-11,
+      "john_weights": [
+        0.66666667,
+        0.66666667,
+        0.66666667,
+        0.66666667,
+        0.66666667,
+        0.66666667
+      ],
+      "john_weight_spread": 2.220446049250313e-16,
+      "john_identity_err": 2.426753797920627e-10,
+      "frame_op_eigs": [
+        1.4999999998,
+        1.4999999998,
+        1.5000000002,
+        1.5000000002
+      ],
+      "uniform_tightness_err": 3.6401293090961463e-10,
+      "is_uniform_tight": true,
+      "abs_ip_clusters": [
+        {
+          "value": 0.0,
+          "count": 3
+        },
+        {
+          "value": 0.2499999999,
+          "count": 6
+        },
+        {
+          "value": 0.4330127019,
+          "count": 6
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.140625,
+          "count": 6
+        },
+        {
+          "value": 0.421875,
+          "count": 6
+        },
+        {
+          "value": 0.5625,
+          "count": 3
+        }
+      ],
+      "sqp_accepted_steps": 1
+    },
+    "orbit_partition": [
+      6
+    ],
+    "distinct_polished_basins": [
+      0.140625
+    ],
+    "funtf_min_vol": 0.14062500000000006,
+    "funtf_tight_err": 3.6401293090961463e-10,
+    "tightness_breaking_gain_pct": 0.0,
+    "breaks_uniform_tightness": false,
+    "quantized_9dec_score_1e18": 140624999877490194,
+    "quantized_9dec_score_float": 0.1406249998774902
+  },
+  {
+    "d": 3,
+    "n": 7,
+    "is_p65_live": false,
+    "elapsed_sec": 0.63,
+    "live_p65_score": null,
+    "unconstrained": {
+      "d": 3,
+      "n": 7,
+      "num_subsets": 35,
+      "min_vol": 0.09121432095132621,
+      "max_vol": 0.9226715728521692,
+      "ratio_max_min": 10.115424455601936,
+      "cauchy_binet_ub": 0.36296296296296304,
+      "rank2_ub": 0.15123456790123457,
+      "tower_ub": 0.15123456790123457,
+      "tower_source": "Rank-2 gamma(6)",
+      "ratio_to_cb": 0.2513047618046742,
+      "ratio_to_tower": 0.6031314283312182,
+      "active_count": 9,
+      "active_support_count": 9,
+      "kkt_residual": 1.2427174547374427e-09,
+      "john_weights": [
+        0.50425853,
+        0.27485865,
+        0.46003298,
+        0.5129791,
+        0.5129791,
+        0.46003298,
+        0.27485865
+      ],
+      "john_weight_spread": 0.238120454477325,
+      "john_identity_err": 8.22365169238987e-09,
+      "frame_op_eigs": [
+        1.9829419297,
+        2.3541230655,
+        2.6629350048
+      ],
+      "uniform_tightness_err": 0.4815014128023576,
+      "is_uniform_tight": false,
+      "abs_ip_clusters": [
+        {
+          "value": 0.1145133888,
+          "count": 2
+        },
+        {
+          "value": 0.1240870935,
+          "count": 2
+        },
+        {
+          "value": 0.1291988617,
+          "count": 2
+        },
+        {
+          "value": 0.1972648226,
+          "count": 2
+        },
+        {
+          "value": 0.4526081672,
+          "count": 2
+        },
+        {
+          "value": 0.468457178,
+          "count": 1
+        },
+        {
+          "value": 0.5230844773,
+          "count": 2
+        },
+        {
+          "value": 0.5307018252,
+          "count": 1
+        },
+        {
+          "value": 0.5443280677,
+          "count": 2
+        },
+        {
+          "value": 0.7047515673,
+          "count": 2
+        },
+        {
+          "value": 0.7081215816,
+          "count": 1
+        },
+        {
+          "value": 0.7310758182,
+          "count": 2
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.091214321,
+          "count": 9
+        },
+        {
+          "value": 0.1147073336,
+          "count": 2
+        },
+        {
+          "value": 0.2123585195,
+          "count": 1
+        },
+        {
+          "value": 0.2303909647,
+          "count": 2
+        },
+        {
+          "value": 0.3039665402,
+          "count": 2
+        },
+        {
+          "value": 0.3057983264,
+          "count": 2
+        },
+        {
+          "value": 0.3303265846,
+          "count": 2
+        },
+        {
+          "value": 0.4140899533,
+          "count": 2
+        },
+        {
+          "value": 0.4783564621,
+          "count": 2
+        },
+        {
+          "value": 0.4909088376,
+          "count": 1
+        }
+      ],
+      "sqp_accepted_steps": 8
+    },
+    "orbit_partition": [
+      2,
+      2,
+      2,
+      1
+    ],
+    "distinct_polished_basins": [
+      0.091214320951
+    ],
+    "funtf_min_vol": 0.07625926311647176,
+    "funtf_tight_err": 5.397271516772644e-16,
+    "tightness_breaking_gain_pct": 19.6108,
+    "breaks_uniform_tightness": true,
+    "quantized_9dec_score_1e18": 91214320790423107,
+    "quantized_9dec_score_float": 0.0912143207904231
+  },
+  {
+    "d": 4,
+    "n": 7,
+    "is_p65_live": false,
+    "elapsed_sec": 0.96,
+    "live_p65_score": null,
+    "unconstrained": {
+      "d": 4,
+      "n": 7,
+      "num_subsets": 35,
+      "min_vol": 0.06907824813466777,
+      "max_vol": 0.6513684747606364,
+      "ratio_max_min": 9.429429557779116,
+      "cauchy_binet_ub": 0.26796875,
+      "rank2_ub": 0.1116536458333333,
+      "tower_ub": 0.1116536458333333,
+      "tower_source": "Rank-2 gamma(6)",
+      "ratio_to_cb": 0.2577847160710634,
+      "ratio_to_tower": 0.6186833185705524,
+      "active_count": 11,
+      "active_support_count": 11,
+      "kkt_residual": 3.3438890182697254e-09,
+      "john_weights": [
+        0.54882887,
+        0.49639655,
+        0.54882887,
+        0.69428599,
+        0.49639655,
+        0.52097718,
+        0.69428599
+      ],
+      "john_weight_spread": 0.19788944254334645,
+      "john_identity_err": 2.599833373748511e-08,
+      "frame_op_eigs": [
+        1.5078560728,
+        1.6560605804,
+        1.851652428,
+        1.9844309188
+      ],
+      "uniform_tightness_err": 0.3643478665253435,
+      "is_uniform_tight": false,
+      "abs_ip_clusters": [
+        {
+          "value": 0.0806724596,
+          "count": 2
+        },
+        {
+          "value": 0.0985398791,
+          "count": 2
+        },
+        {
+          "value": 0.1265478711,
+          "count": 2
+        },
+        {
+          "value": 0.1393594693,
+          "count": 2
+        },
+        {
+          "value": 0.1988896981,
+          "count": 1
+        },
+        {
+          "value": 0.3397008795,
+          "count": 2
+        },
+        {
+          "value": 0.3917961063,
+          "count": 2
+        },
+        {
+          "value": 0.4261624273,
+          "count": 2
+        },
+        {
+          "value": 0.443221834,
+          "count": 1
+        },
+        {
+          "value": 0.4579797567,
+          "count": 2
+        },
+        {
+          "value": 0.4944368434,
+          "count": 2
+        },
+        {
+          "value": 0.7366191274,
+          "count": 1
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.0690782481,
+          "count": 11
+        },
+        {
+          "value": 0.1374451411,
+          "count": 1
+        },
+        {
+          "value": 0.1665178169,
+          "count": 2
+        },
+        {
+          "value": 0.2056699366,
+          "count": 2
+        },
+        {
+          "value": 0.2156973757,
+          "count": 2
+        },
+        {
+          "value": 0.2262137027,
+          "count": 2
+        },
+        {
+          "value": 0.2994331423,
+          "count": 2
+        },
+        {
+          "value": 0.3495505134,
+          "count": 2
+        },
+        {
+          "value": 0.3665928509,
+          "count": 2
+        },
+        {
+          "value": 0.3844660878,
+          "count": 2
+        }
+      ],
+      "sqp_accepted_steps": 9
+    },
+    "orbit_partition": [
+      2,
+      2,
+      2,
+      1
+    ],
+    "distinct_polished_basins": [
+      0.069078248135
+    ],
+    "funtf_min_vol": 0.05630078409771329,
+    "funtf_tight_err": 1.101408023208679e-15,
+    "tightness_breaking_gain_pct": 22.695,
+    "breaks_uniform_tightness": true,
+    "quantized_9dec_score_1e18": 69078248056239893,
+    "quantized_9dec_score_float": 0.0690782480562399
+  },
+  {
+    "d": 5,
+    "n": 7,
+    "is_p65_live": false,
+    "elapsed_sec": 0.75,
+    "live_p65_score": null,
+    "unconstrained": {
+      "d": 5,
+      "n": 7,
+      "num_subsets": 21,
+      "min_vol": 0.08265151869597084,
+      "max_vol": 0.41730068588193947,
+      "ratio_max_min": 5.048917339522308,
+      "cauchy_binet_ub": 0.2561066666666666,
+      "rank2_ub": 0.08265151869597077,
+      "tower_ub": 0.08265151869597077,
+      "tower_source": "Rank-2 gamma(7)",
+      "ratio_to_cb": 0.3227230269782286,
+      "ratio_to_tower": 1.0000000000000009,
+      "active_count": 7,
+      "active_support_count": 7,
+      "kkt_residual": 5.7959025784228744e-12,
+      "john_weights": [
+        0.71428571,
+        0.71428571,
+        0.71428571,
+        0.71428571,
+        0.71428571,
+        0.71428571,
+        0.71428571
+      ],
+      "john_weight_spread": 2.220446049250313e-16,
+      "john_identity_err": 4.14861766927745e-11,
+      "frame_op_eigs": [
+        1.4,
+        1.4,
+        1.4,
+        1.4,
+        1.4
+      ],
+      "uniform_tightness_err": 5.8080448016107625e-11,
+      "is_uniform_tight": true,
+      "abs_ip_clusters": [
+        {
+          "value": 0.0890083736,
+          "count": 7
+        },
+        {
+          "value": 0.2493959208,
+          "count": 7
+        },
+        {
+          "value": 0.3603875472,
+          "count": 7
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.0826515187,
+          "count": 7
+        },
+        {
+          "value": 0.2683677954,
+          "count": 7
+        },
+        {
+          "value": 0.4173006859,
+          "count": 7
+        }
+      ],
+      "sqp_accepted_steps": 2
+    },
+    "orbit_partition": [
+      7
+    ],
+    "distinct_polished_basins": [
+      0.082651518696
+    ],
+    "funtf_min_vol": 0.08265151869597084,
+    "funtf_tight_err": 5.8080448016107625e-11,
+    "tightness_breaking_gain_pct": 0.0,
+    "breaks_uniform_tightness": false,
+    "quantized_9dec_score_1e18": 82651518593880501,
+    "quantized_9dec_score_float": 0.08265151859388051
+  },
+  {
+    "d": 3,
+    "n": 8,
+    "is_p65_live": true,
+    "elapsed_sec": 0.78,
+    "live_p65_score": 0.06603517678296342,
+    "unconstrained": {
+      "d": 3,
+      "n": 8,
+      "num_subsets": 56,
+      "min_vol": 0.06603517678296333,
+      "max_vol": 0.9096803983124995,
+      "ratio_max_min": 13.775694147110867,
+      "cauchy_binet_ub": 0.33862433862433855,
+      "rank2_ub": 0.10928187156934714,
+      "tower_ub": 0.0703,
+      "tower_source": "Tower Phi_tilde(3,8)",
+      "ratio_to_cb": 0.19501013143718865,
+      "ratio_to_tower": 0.9393339513935041,
+      "active_count": 12,
+      "active_support_count": 12,
+      "kkt_residual": 2.4224785552574713e-10,
+      "john_weights": [
+        0.42685124,
+        0.42685124,
+        0.42335486,
+        0.22294265,
+        0.42685124,
+        0.22294265,
+        0.42335486,
+        0.42685124
+      ],
+      "john_weight_spread": 0.20390858941827483,
+      "john_identity_err": 2.4215103383708067e-09,
+      "frame_op_eigs": [
+        2.3468440686,
+        2.4523727057,
+        3.2007832257
+      ],
+      "uniform_tightness_err": 0.6583987351977835,
+      "is_uniform_tight": false,
+      "abs_ip_clusters": [
+        {
+          "value": 0.0347146683,
+          "count": 4
+        },
+        {
+          "value": 0.077309492,
+          "count": 2
+        },
+        {
+          "value": 0.2763235403,
+          "count": 4
+        },
+        {
+          "value": 0.2977027264,
+          "count": 2
+        },
+        {
+          "value": 0.4233418775,
+          "count": 4
+        },
+        {
+          "value": 0.4985369473,
+          "count": 1
+        },
+        {
+          "value": 0.6249877816,
+          "count": 2
+        },
+        {
+          "value": 0.6998047789,
+          "count": 4
+        },
+        {
+          "value": 0.7149316916,
+          "count": 4
+        },
+        {
+          "value": 0.7961886784,
+          "count": 1
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.0660351768,
+          "count": 12
+        },
+        {
+          "value": 0.0902908346,
+          "count": 2
+        },
+        {
+          "value": 0.0917886969,
+          "count": 2
+        },
+        {
+          "value": 0.1688909261,
+          "count": 4
+        },
+        {
+          "value": 0.1934464349,
+          "count": 2
+        },
+        {
+          "value": 0.1992875545,
+          "count": 4
+        },
+        {
+          "value": 0.2638744749,
+          "count": 4
+        },
+        {
+          "value": 0.3107587957,
+          "count": 4
+        },
+        {
+          "value": 0.4461391911,
+          "count": 4
+        },
+        {
+          "value": 0.4855282398,
+          "count": 4
+        }
+      ],
+      "sqp_accepted_steps": 10
+    },
+    "orbit_partition": [
+      4,
+      2,
+      2
+    ],
+    "distinct_polished_basins": [
+      0.066035176783
+    ],
+    "funtf_min_vol": 0.06127269503781929,
+    "funtf_tight_err": 1.1907021989233956e-15,
+    "tightness_breaking_gain_pct": 7.7726,
+    "breaks_uniform_tightness": true,
+    "quantized_9dec_score_1e18": 66035176703014734,
+    "quantized_9dec_score_float": 0.06603517670301473
+  },
+  {
+    "d": 4,
+    "n": 8,
+    "is_p65_live": true,
+    "elapsed_sec": 1.15,
+    "live_p65_score": 0.04978330999921287,
+    "unconstrained": {
+      "d": 4,
+      "n": 8,
+      "num_subsets": 70,
+      "min_vol": 0.04978330999936004,
+      "max_vol": 0.9029117579557728,
+      "ratio_max_min": 18.136836581725476,
+      "cauchy_binet_ub": 0.22857142857142856,
+      "rank2_ub": 0.09523809523809522,
+      "tower_ub": 0.04978330999936007,
+      "tower_source": "Tower Phi_tilde(4,8)",
+      "ratio_to_cb": 0.21780198124720015,
+      "ratio_to_tower": 0.9999999999999993,
+      "active_count": 20,
+      "active_support_count": 20,
+      "kkt_residual": 1.8313572472455962e-10,
+      "john_weights": [
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "john_weight_spread": 6.935840790589509e-12,
+      "john_identity_err": 2.6005588758794717e-09,
+      "frame_op_eigs": [
+        1.9999999964,
+        1.9999999992,
+        2.0000000008,
+        2.0000000036
+      ],
+      "uniform_tightness_err": 5.2006647057161964e-09,
+      "is_uniform_tight": true,
+      "abs_ip_clusters": [
+        {
+          "value": 9e-10,
+          "count": 8
+        },
+        {
+          "value": 0.2231217381,
+          "count": 4
+        },
+        {
+          "value": 0.3549553542,
+          "count": 8
+        },
+        {
+          "value": 0.5908595785,
+          "count": 8
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.04978331,
+          "count": 20
+        },
+        {
+          "value": 0.0910650828,
+          "count": 2
+        },
+        {
+          "value": 0.1759446295,
+          "count": 8
+        },
+        {
+          "value": 0.2257279395,
+          "count": 8
+        },
+        {
+          "value": 0.2369635016,
+          "count": 8
+        },
+        {
+          "value": 0.2617973094,
+          "count": 8
+        },
+        {
+          "value": 0.2755112495,
+          "count": 4
+        },
+        {
+          "value": 0.448977501,
+          "count": 8
+        },
+        {
+          "value": 0.5595240362,
+          "count": 2
+        },
+        {
+          "value": 0.902911758,
+          "count": 2
+        }
+      ],
+      "sqp_accepted_steps": 2
+    },
+    "orbit_partition": [
+      8
+    ],
+    "distinct_polished_basins": [
+      0.049783309999
+    ],
+    "funtf_min_vol": 0.04978330999936004,
+    "funtf_tight_err": 5.2006647057161964e-09,
+    "tightness_breaking_gain_pct": 0.0,
+    "breaks_uniform_tightness": false,
+    "quantized_9dec_score_1e18": 49783309837430840,
+    "quantized_9dec_score_float": 0.04978330983743084
+  },
+  {
+    "d": 5,
+    "n": 8,
+    "is_p65_live": false,
+    "elapsed_sec": 1.39,
+    "live_p65_score": null,
+    "unconstrained": {
+      "d": 5,
+      "n": 8,
+      "num_subsets": 56,
+      "min_vol": 0.03796172430143696,
+      "max_vol": 0.5816141522766775,
+      "ratio_max_min": 15.321067811839667,
+      "cauchy_binet_ub": 0.18724571428571432,
+      "rank2_ub": 0.06042850370298622,
+      "tower_ub": 0.038873088000000014,
+      "tower_source": "Tower Phi_tilde(3,8)",
+      "ratio_to_cb": 0.20273748024754232,
+      "ratio_to_tower": 0.9765554077267272,
+      "active_count": 16,
+      "active_support_count": 16,
+      "kkt_residual": 3.7882851972367995e-09,
+      "john_weights": [
+        0.5852405,
+        0.5852405,
+        0.75213454,
+        0.75213454,
+        0.57738447,
+        0.5852405,
+        0.57738447,
+        0.5852405
+      ],
+      "john_weight_spread": 0.17475007170502033,
+      "john_identity_err": 6.074184209031974e-08,
+      "frame_op_eigs": [
+        1.3524921402,
+        1.4954668955,
+        1.7086992293,
+        1.7160937844,
+        1.7272479505
+      ],
+      "uniform_tightness_err": 0.3371537345936496,
+      "is_uniform_tight": false,
+      "abs_ip_clusters": [
+        {
+          "value": 0.0223428923,
+          "count": 4
+        },
+        {
+          "value": 0.0270744097,
+          "count": 2
+        },
+        {
+          "value": 0.1466913784,
+          "count": 4
+        },
+        {
+          "value": 0.1941326935,
+          "count": 4
+        },
+        {
+          "value": 0.2282163385,
+          "count": 2
+        },
+        {
+          "value": 0.2522665523,
+          "count": 1
+        },
+        {
+          "value": 0.3345946979,
+          "count": 4
+        },
+        {
+          "value": 0.3817983604,
+          "count": 1
+        },
+        {
+          "value": 0.4534084811,
+          "count": 2
+        },
+        {
+          "value": 0.5108823877,
+          "count": 4
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.0379617243,
+          "count": 16
+        },
+        {
+          "value": 0.0759234486,
+          "count": 4
+        },
+        {
+          "value": 0.1106285718,
+          "count": 4
+        },
+        {
+          "value": 0.139099865,
+          "count": 2
+        },
+        {
+          "value": 0.1518468972,
+          "count": 4
+        },
+        {
+          "value": 0.1611976422,
+          "count": 4
+        },
+        {
+          "value": 0.2212571436,
+          "count": 4
+        },
+        {
+          "value": 0.3036937944,
+          "count": 4
+        },
+        {
+          "value": 0.3223952844,
+          "count": 6
+        },
+        {
+          "value": 0.3416555187,
+          "count": 2
+        }
+      ],
+      "sqp_accepted_steps": 18
+    },
+    "orbit_partition": [
+      4,
+      2,
+      2
+    ],
+    "distinct_polished_basins": [
+      0.037961724301,
+      0.032525632752
+    ],
+    "funtf_min_vol": 0.03388134944811261,
+    "funtf_tight_err": 1.0804795091214695e-15,
+    "tightness_breaking_gain_pct": 12.0431,
+    "breaks_uniform_tightness": true,
+    "quantized_9dec_score_1e18": 37961724169082715,
+    "quantized_9dec_score_float": 0.037961724169082715
+  },
+  {
+    "d": 3,
+    "n": 9,
+    "is_p65_live": false,
+    "elapsed_sec": 1.44,
+    "live_p65_score": null,
+    "unconstrained": {
+      "d": 3,
+      "n": 9,
+      "num_subsets": 84,
+      "min_vol": 0.05662417269443988,
+      "max_vol": 0.7480368843131345,
+      "ratio_max_min": 13.210557412463295,
+      "cauchy_binet_ub": 0.32142857142857145,
+      "rank2_ub": 0.08237621779128351,
+      "tower_ub": 0.06673007812500002,
+      "tower_source": "Tower Phi_tilde(3,8)",
+      "ratio_to_cb": 0.1761640928271463,
+      "ratio_to_tower": 0.8485554683207538,
+      "active_count": 15,
+      "active_support_count": 15,
+      "kkt_residual": 1.9512792185454845e-09,
+      "john_weights": [
+        0.25943758,
+        0.25943758,
+        0.25943758,
+        0.25943758,
+        0.25943758,
+        0.25943758,
+        0.48112483,
+        0.48112483,
+        0.48112483
+      ],
+      "john_weight_spread": 0.22168724734402057,
+      "john_identity_err": 2.4354440220780414e-08,
+      "frame_op_eigs": [
+        2.4002384216,
+        3.2998807892,
+        3.2998807892
+      ],
+      "uniform_tightness_err": 0.734554917151704,
+      "is_uniform_tight": false,
+      "abs_ip_clusters": [
+        {
+          "value": 0.3157260467,
+          "count": 6
+        },
+        {
+          "value": 0.325413586,
+          "count": 6
+        },
+        {
+          "value": 0.3347683919,
+          "count": 3
+        },
+        {
+          "value": 0.341366779,
+          "count": 6
+        },
+        {
+          "value": 0.3509463827,
+          "count": 3
+        },
+        {
+          "value": 0.734287628,
+          "count": 3
+        },
+        {
+          "value": 0.7452384477,
+          "count": 6
+        },
+        {
+          "value": 0.7486920642,
+          "count": 3
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.0566241727,
+          "count": 15
+        },
+        {
+          "value": 0.0583740089,
+          "count": 6
+        },
+        {
+          "value": 0.1484825672,
+          "count": 6
+        },
+        {
+          "value": 0.1490170053,
+          "count": 3
+        },
+        {
+          "value": 0.1513012169,
+          "count": 6
+        },
+        {
+          "value": 0.1521835705,
+          "count": 6
+        },
+        {
+          "value": 0.3834862876,
+          "count": 6
+        },
+        {
+          "value": 0.389357967,
+          "count": 3
+        },
+        {
+          "value": 0.3921766167,
+          "count": 6
+        },
+        {
+          "value": 0.402841721,
+          "count": 6
+        }
+      ],
+      "sqp_accepted_steps": 18
+    },
+    "orbit_partition": [
+      6,
+      3
+    ],
+    "distinct_polished_basins": [
+      0.056624172694,
+      0.034693318211
+    ],
+    "funtf_min_vol": 0.054055183284540544,
+    "funtf_tight_err": 1.6020969436541852e-15,
+    "tightness_breaking_gain_pct": 4.7525,
+    "breaks_uniform_tightness": true,
+    "quantized_9dec_score_1e18": 56624172529744225,
+    "quantized_9dec_score_float": 0.05662417252974423
+  },
+  {
+    "d": 4,
+    "n": 9,
+    "is_p65_live": false,
+    "elapsed_sec": 3.32,
+    "live_p65_score": null,
+    "unconstrained": {
+      "d": 4,
+      "n": 9,
+      "num_subsets": 126,
+      "min_vol": 0.020111004835981758,
+      "max_vol": 0.7457055145696957,
+      "ratio_max_min": 37.079475672717805,
+      "cauchy_binet_ub": 0.20340401785714285,
+      "rank2_ub": 0.06564316034239076,
+      "tower_ub": 0.042227627563476575,
+      "tower_source": "Tower Phi_tilde(3,8)",
+      "ratio_to_cb": 0.09887221033217918,
+      "ratio_to_tower": 0.47625230202077756,
+      "active_count": 16,
+      "active_support_count": 16,
+      "kkt_residual": 1.489859858462963e-10,
+      "john_weights": [
+        0.45786348,
+        0.30426354,
+        0.52633011,
+        0.52235552,
+        0.45786348,
+        0.52633011,
+        0.30426354,
+        0.45036511,
+        0.45036511
+      ],
+      "john_weight_spread": 0.22206656940665198,
+      "john_identity_err": 4.306396182826658e-09,
+      "frame_op_eigs": [
+        1.956574313,
+        2.1624712292,
+        2.1789277804,
+        2.7020266774
+      ],
+      "uniform_tightness_err": 0.5505808722854355,
+      "is_uniform_tight": false,
+      "abs_ip_clusters": [
+        {
+          "value": 0.0174113906,
+          "count": 2
+        },
+        {
+          "value": 0.0703885842,
+          "count": 1
+        },
+        {
+          "value": 0.0923590719,
+          "count": 2
+        },
+        {
+          "value": 0.1424102051,
+          "count": 2
+        },
+        {
+          "value": 0.2104264833,
+          "count": 2
+        },
+        {
+          "value": 0.2142996817,
+          "count": 2
+        },
+        {
+          "value": 0.224877251,
+          "count": 2
+        },
+        {
+          "value": 0.2281334262,
+          "count": 2
+        },
+        {
+          "value": 0.2669539976,
+          "count": 2
+        },
+        {
+          "value": 0.3347667194,
+          "count": 2
+        },
+        {
+          "value": 0.3383504971,
+          "count": 2
+        },
+        {
+          "value": 0.3710314631,
+          "count": 2
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.0201110048,
+          "count": 16
+        },
+        {
+          "value": 0.0240001782,
+          "count": 2
+        },
+        {
+          "value": 0.0251306024,
+          "count": 2
+        },
+        {
+          "value": 0.0273870912,
+          "count": 2
+        },
+        {
+          "value": 0.0281581044,
+          "count": 1
+        },
+        {
+          "value": 0.0296385239,
+          "count": 2
+        },
+        {
+          "value": 0.0300341808,
+          "count": 1
+        },
+        {
+          "value": 0.0406180263,
+          "count": 2
+        },
+        {
+          "value": 0.0614109336,
+          "count": 1
+        },
+        {
+          "value": 0.0616948416,
+          "count": 2
+        }
+      ],
+      "sqp_accepted_steps": 38
+    },
+    "orbit_partition": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "distinct_polished_basins": [
+      0.020111004836
+    ],
+    "funtf_min_vol": 0.019721940204968598,
+    "funtf_tight_err": 1.8778268351644264e-15,
+    "tightness_breaking_gain_pct": 1.9728,
+    "breaks_uniform_tightness": true,
+    "quantized_9dec_score_1e18": 20111004747781066,
+    "quantized_9dec_score_float": 0.020111004747781068
+  },
+  {
+    "d": 5,
+    "n": 9,
+    "is_p65_live": false,
+    "elapsed_sec": 6.81,
+    "live_p65_score": null,
+    "unconstrained": {
+      "d": 5,
+      "n": 9,
+      "num_subsets": 126,
+      "min_vol": 0.015060196660834626,
+      "max_vol": 0.5519809780659723,
+      "ratio_max_min": 36.651644762478284,
+      "cauchy_binet_ub": 0.1499657142857143,
+      "rank2_ub": 0.04839738925723787,
+      "tower_ub": 0.031133585250000012,
+      "tower_source": "Tower Phi_tilde(3,8)",
+      "ratio_to_cb": 0.10042426518998854,
+      "ratio_to_tower": 0.4837283126855626,
+      "active_count": 16,
+      "active_support_count": 16,
+      "kkt_residual": 2.2506598567399967e-10,
+      "john_weights": [
+        0.47854294,
+        0.55248514,
+        0.47664464,
+        0.56005092,
+        0.67154783,
+        0.56005092,
+        0.47664464,
+        0.55248514,
+        0.67154783
+      ],
+      "john_weight_spread": 0.19490318692700648,
+      "john_identity_err": 7.268650730143294e-09,
+      "frame_op_eigs": [
+        1.5264208492,
+        1.7026671185,
+        1.8396499605,
+        1.9630613909,
+        1.968200681
+      ],
+      "uniform_tightness_err": 0.37519574523033317,
+      "is_uniform_tight": false,
+      "abs_ip_clusters": [
+        {
+          "value": 0.0187956525,
+          "count": 2
+        },
+        {
+          "value": 0.0404024256,
+          "count": 2
+        },
+        {
+          "value": 0.0662952584,
+          "count": 1
+        },
+        {
+          "value": 0.1113258935,
+          "count": 2
+        },
+        {
+          "value": 0.1303109272,
+          "count": 2
+        },
+        {
+          "value": 0.1522821642,
+          "count": 2
+        },
+        {
+          "value": 0.1931958743,
+          "count": 2
+        },
+        {
+          "value": 0.1943997407,
+          "count": 2
+        },
+        {
+          "value": 0.2879431049,
+          "count": 2
+        },
+        {
+          "value": 0.2968878229,
+          "count": 2
+        },
+        {
+          "value": 0.2987209574,
+          "count": 2
+        },
+        {
+          "value": 0.3105514887,
+          "count": 2
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.0150601967,
+          "count": 16
+        },
+        {
+          "value": 0.0157171555,
+          "count": 2
+        },
+        {
+          "value": 0.016941843,
+          "count": 2
+        },
+        {
+          "value": 0.0197048484,
+          "count": 1
+        },
+        {
+          "value": 0.0198009495,
+          "count": 2
+        },
+        {
+          "value": 0.0246186311,
+          "count": 1
+        },
+        {
+          "value": 0.0248960951,
+          "count": 2
+        },
+        {
+          "value": 0.0270136584,
+          "count": 2
+        },
+        {
+          "value": 0.0465318406,
+          "count": 2
+        },
+        {
+          "value": 0.0502376851,
+          "count": 2
+        }
+      ],
+      "sqp_accepted_steps": 19
+    },
+    "orbit_partition": [
+      2,
+      2,
+      2,
+      2,
+      1
+    ],
+    "distinct_polished_basins": [
+      0.015060196661,
+      0.014923361141
+    ],
+    "funtf_min_vol": 0.014540592074319595,
+    "funtf_tight_err": 1.856475827801084e-15,
+    "tightness_breaking_gain_pct": 3.5735,
+    "breaks_uniform_tightness": true,
+    "quantized_9dec_score_1e18": 15060196586799992,
+    "quantized_9dec_score_float": 0.015060196586799992
+  },
+  {
+    "d": 3,
+    "n": 10,
+    "is_p65_live": true,
+    "elapsed_sec": 1.32,
+    "live_p65_score": 0.0565875572222378,
+    "unconstrained": {
+      "d": 3,
+      "n": 10,
+      "num_subsets": 120,
+      "min_vol": 0.05658755722223782,
+      "max_vol": 0.7407407407407414,
+      "ratio_max_min": 13.09016994374948,
+      "cauchy_binet_ub": 0.30864197530864207,
+      "rank2_ub": 0.06418533796461509,
+      "tower_ub": 0.05658755722223781,
+      "tower_source": "Tower Phi_tilde(3,10)",
+      "ratio_to_cb": 0.1833436854000505,
+      "ratio_to_tower": 1.0000000000000002,
+      "active_count": 30,
+      "active_support_count": 30,
+      "kkt_residual": 3.358193589861674e-17,
+      "john_weights": [
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3
+      ],
+      "john_weight_spread": 4.245904905442188e-09,
+      "john_identity_err": 2.42292100897827e-16,
+      "frame_op_eigs": [
+        3.3333333333,
+        3.3333333333,
+        3.3333333333
+      ],
+      "uniform_tightness_err": 6.28501089672073e-16,
+      "is_uniform_tight": true,
+      "abs_ip_clusters": [
+        {
+          "value": 0.3333333333,
+          "count": 30
+        },
+        {
+          "value": 0.7453559925,
+          "count": 15
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.0565875572,
+          "count": 30
+        },
+        {
+          "value": 0.1481481481,
+          "count": 30
+        },
+        {
+          "value": 0.3878568872,
+          "count": 30
+        },
+        {
+          "value": 0.5925925926,
+          "count": 20
+        },
+        {
+          "value": 0.7407407407,
+          "count": 10
+        }
+      ]
+    },
+    "orbit_partition": [
+      10
+    ],
+    "distinct_polished_basins": [
+      0.056587557222
+    ],
+    "funtf_min_vol": 0.05658755722223782,
+    "funtf_tight_err": 6.28501089672073e-16,
+    "tightness_breaking_gain_pct": 0.0,
+    "breaks_uniform_tightness": false,
+    "quantized_9dec_score_1e18": 56587557102333019,
+    "quantized_9dec_score_float": 0.05658755710233302
+  },
+  {
+    "d": 4,
+    "n": 10,
+    "is_p65_live": true,
+    "elapsed_sec": 5.4,
+    "live_p65_score": 0.01408651748628726,
+    "unconstrained": {
+      "d": 4,
+      "n": 10,
+      "num_subsets": 210,
+      "min_vol": 0.014086517486323624,
+      "max_vol": 0.817061374499444,
+      "ratio_max_min": 58.00307814140123,
+      "cauchy_binet_ub": 0.18601190476190477,
+      "rank2_ub": 0.0476714223329187,
+      "tower_ub": 0.03861694335937501,
+      "tower_source": "Tower Phi_tilde(3,8)",
+      "ratio_to_cb": 0.0757291180064758,
+      "ratio_to_tower": 0.3647755689836039,
+      "active_count": 25,
+      "active_support_count": 25,
+      "kkt_residual": 4.579500864098916e-14,
+      "john_weights": [
+        0.38286135,
+        0.38286135,
+        0.38286135,
+        0.38286135,
+        0.38286135,
+        0.41713865,
+        0.41713865,
+        0.41713865,
+        0.41713865,
+        0.41713865
+      ],
+      "john_weight_spread": 0.034277295347430736,
+      "john_identity_err": 9.91869732268305e-13,
+      "frame_op_eigs": [
+        2.4123699994,
+        2.4123699994,
+        2.5876300006,
+        2.5876300006
+      ],
+      "uniform_tightness_err": 0.1752600011245944,
+      "is_uniform_tight": false,
+      "abs_ip_clusters": [
+        {
+          "value": 0.0552092265,
+          "count": 5
+        },
+        {
+          "value": 0.154086941,
+          "count": 5
+        },
+        {
+          "value": 0.1726569655,
+          "count": 5
+        },
+        {
+          "value": 0.1877264548,
+          "count": 5
+        },
+        {
+          "value": 0.2269157824,
+          "count": 5
+        },
+        {
+          "value": 0.2651681713,
+          "count": 5
+        },
+        {
+          "value": 0.5367028513,
+          "count": 5
+        },
+        {
+          "value": 0.6877264548,
+          "count": 5
+        },
+        {
+          "value": 0.7269157824,
+          "count": 5
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.0140865175,
+          "count": 25
+        },
+        {
+          "value": 0.0192343035,
+          "count": 5
+        },
+        {
+          "value": 0.0200588557,
+          "count": 5
+        },
+        {
+          "value": 0.0228021721,
+          "count": 5
+        },
+        {
+          "value": 0.0361686492,
+          "count": 5
+        },
+        {
+          "value": 0.0550100278,
+          "count": 5
+        },
+        {
+          "value": 0.0563460699,
+          "count": 10
+        },
+        {
+          "value": 0.0712023868,
+          "count": 5
+        },
+        {
+          "value": 0.0727329748,
+          "count": 5
+        },
+        {
+          "value": 0.073078671,
+          "count": 5
+        }
+      ],
+      "sqp_accepted_steps": 2
+    },
+    "orbit_partition": [
+      5,
+      5
+    ],
+    "distinct_polished_basins": [
+      0.014086517486
+    ],
+    "funtf_min_vol": 0.012328650538352203,
+    "funtf_tight_err": 1.3681611992666415e-15,
+    "tightness_breaking_gain_pct": 14.2584,
+    "breaks_uniform_tightness": true,
+    "quantized_9dec_score_1e18": 14086517381292955,
+    "quantized_9dec_score_float": 0.014086517381292955
+  },
+  {
+    "d": 5,
+    "n": 10,
+    "is_p65_live": true,
+    "elapsed_sec": 10.41,
+    "live_p65_score": 0.011149380118783572,
+    "unconstrained": {
+      "d": 5,
+      "n": 10,
+      "num_subsets": 252,
+      "min_vol": 0.011149380118858958,
+      "max_vol": 0.5578510166155226,
+      "ratio_max_min": 50.034262951706935,
+      "cauchy_binet_ub": 0.12698412698412698,
+      "rank2_ub": 0.04098070183850518,
+      "tower_ub": 0.026362500000000004,
+      "tower_source": "Tower Phi_tilde(3,8)",
+      "ratio_to_cb": 0.0878013684360143,
+      "ratio_to_tower": 0.42292575130806853,
+      "active_count": 32,
+      "active_support_count": 32,
+      "kkt_residual": 1.274868433338387e-10,
+      "john_weights": [
+        0.5002495,
+        0.5002495,
+        0.52029705,
+        0.4795782,
+        0.52029705,
+        0.4795782,
+        0.4795782,
+        0.52029705,
+        0.4795782,
+        0.52029705
+      ],
+      "john_weight_spread": 0.04071884234069251,
+      "john_identity_err": 6.8709200965455425e-09,
+      "frame_op_eigs": [
+        1.9389500483,
+        1.9764762808,
+        2.0179443659,
+        2.0333146525,
+        2.0333146525
+      ],
+      "uniform_tightness_err": 0.08259657609365523,
+      "is_uniform_tight": false,
+      "abs_ip_clusters": [
+        {
+          "value": 0.0545941446,
+          "count": 4
+        },
+        {
+          "value": 0.0594896112,
+          "count": 4
+        },
+        {
+          "value": 0.093504474,
+          "count": 8
+        },
+        {
+          "value": 0.2872317841,
+          "count": 8
+        },
+        {
+          "value": 0.2989338281,
+          "count": 8
+        },
+        {
+          "value": 0.3893094568,
+          "count": 2
+        },
+        {
+          "value": 0.4226241093,
+          "count": 2
+        },
+        {
+          "value": 0.5595476977,
+          "count": 1
+        },
+        {
+          "value": 0.565579394,
+          "count": 8
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.0111493801,
+          "count": 32
+        },
+        {
+          "value": 0.0140340427,
+          "count": 16
+        },
+        {
+          "value": 0.0319680055,
+          "count": 4
+        },
+        {
+          "value": 0.0413830504,
+          "count": 8
+        },
+        {
+          "value": 0.0442847662,
+          "count": 8
+        },
+        {
+          "value": 0.0519457101,
+          "count": 16
+        },
+        {
+          "value": 0.0716068848,
+          "count": 8
+        },
+        {
+          "value": 0.0785895243,
+          "count": 8
+        },
+        {
+          "value": 0.0819843624,
+          "count": 8
+        },
+        {
+          "value": 0.0883643122,
+          "count": 16
+        }
+      ],
+      "sqp_accepted_steps": 12
+    },
+    "orbit_partition": [
+      4,
+      4,
+      2
+    ],
+    "distinct_polished_basins": [
+      0.011149380119,
+      0.010924461885
+    ],
+    "funtf_min_vol": 0.01113549727885083,
+    "funtf_tight_err": 1.8798986928798084e-15,
+    "tightness_breaking_gain_pct": 0.1247,
+    "breaks_uniform_tightness": true,
+    "quantized_9dec_score_1e18": 11149380082432936,
+    "quantized_9dec_score_float": 0.011149380082432936
+  },
+  {
+    "d": 3,
+    "n": 12,
+    "is_p65_live": true,
+    "elapsed_sec": 2.1,
+    "live_p65_score": 0.018918674101478,
+    "unconstrained": {
+      "d": 3,
+      "n": 12,
+      "num_subsets": 220,
+      "min_vol": 0.018918674101479068,
+      "max_vol": 0.9363128551321815,
+      "ratio_max_min": 49.49146277957081,
+      "cauchy_binet_ub": 0.2909090909090909,
+      "rank2_ub": 0.04198253677191902,
+      "tower_ub": 0.04198253677191902,
+      "tower_source": "Rank-2 gamma(11)",
+      "ratio_to_cb": 0.0650329422238343,
+      "ratio_to_tower": 0.45063199025489226,
+      "active_count": 24,
+      "active_support_count": 24,
+      "kkt_residual": 4.063938504087841e-13,
+      "john_weights": [
+        0.2464148,
+        0.2464148,
+        0.2464148,
+        0.29046181,
+        0.29046181,
+        0.29046181,
+        0.32443271,
+        0.32443271,
+        0.32443271,
+        0.13869068,
+        0.13869068,
+        0.13869068
+      ],
+      "john_weight_spread": 0.18574202653816294,
+      "john_identity_err": 4.992459750674797e-12,
+      "frame_op_eigs": [
+        3.4723240598,
+        4.2638379701,
+        4.2638379701
+      ],
+      "uniform_tightness_err": 0.6462684014699367,
+      "is_uniform_tight": false,
+      "abs_ip_clusters": [
+        {
+          "value": 0.0136505833,
+          "count": 3
+        },
+        {
+          "value": 0.0141070851,
+          "count": 3
+        },
+        {
+          "value": 0.1486048908,
+          "count": 3
+        },
+        {
+          "value": 0.1508429694,
+          "count": 3
+        },
+        {
+          "value": 0.1715421465,
+          "count": 3
+        },
+        {
+          "value": 0.1869470387,
+          "count": 3
+        },
+        {
+          "value": 0.2055512888,
+          "count": 3
+        },
+        {
+          "value": 0.2383895391,
+          "count": 3
+        },
+        {
+          "value": 0.2932927515,
+          "count": 3
+        },
+        {
+          "value": 0.4059704036,
+          "count": 3
+        },
+        {
+          "value": 0.4542752904,
+          "count": 6
+        },
+        {
+          "value": 0.4875165054,
+          "count": 3
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.0189186741,
+          "count": 24
+        },
+        {
+          "value": 0.0200427426,
+          "count": 3
+        },
+        {
+          "value": 0.0369676843,
+          "count": 3
+        },
+        {
+          "value": 0.0377267229,
+          "count": 3
+        },
+        {
+          "value": 0.04223337,
+          "count": 3
+        },
+        {
+          "value": 0.0480399541,
+          "count": 3
+        },
+        {
+          "value": 0.0511072374,
+          "count": 6
+        },
+        {
+          "value": 0.0525425399,
+          "count": 3
+        },
+        {
+          "value": 0.0584293418,
+          "count": 3
+        },
+        {
+          "value": 0.0653932339,
+          "count": 3
+        }
+      ],
+      "sqp_accepted_steps": 2
+    },
+    "orbit_partition": [
+      3,
+      3,
+      3,
+      3
+    ],
+    "distinct_polished_basins": [
+      0.018918674101,
+      0.017908725645,
+      0.017817656501
+    ],
+    "funtf_min_vol": 0.017817656501459878,
+    "funtf_tight_err": 2.1892171311362644e-15,
+    "tightness_breaking_gain_pct": 6.1794,
+    "breaks_uniform_tightness": true,
+    "quantized_9dec_score_1e18": 18918674012100782,
+    "quantized_9dec_score_float": 0.018918674012100782
+  },
+  {
+    "d": 4,
+    "n": 12,
+    "is_p65_live": true,
+    "elapsed_sec": 10.6,
+    "live_p65_score": 0.006130990397376447,
+    "unconstrained": {
+      "d": 4,
+      "n": 12,
+      "num_subsets": 495,
+      "min_vol": 0.00613099039738587,
+      "max_vol": 0.9499811531248217,
+      "ratio_max_min": 154.94742146878494,
+      "cauchy_binet_ub": 0.16363636363636364,
+      "rank2_ub": 0.028126588101144104,
+      "tower_ub": 0.028126588101144104,
+      "tower_source": "Rank-2 gamma(10)",
+      "ratio_to_cb": 0.037467163539580316,
+      "ratio_to_tower": 0.21797846135260465,
+      "active_count": 28,
+      "active_support_count": 28,
+      "kkt_residual": 2.3378498293656443e-10,
+      "john_weights": [
+        0.3780251,
+        0.3780251,
+        0.3780251,
+        0.3780251,
+        0.25656594,
+        0.25656594,
+        0.25656594,
+        0.25656594,
+        0.36540896,
+        0.36540896,
+        0.36540896,
+        0.36540896
+      ],
+      "john_weight_spread": 0.12145915144878733,
+      "john_identity_err": 1.9473177681492883e-08,
+      "frame_op_eigs": [
+        2.9008155246,
+        2.9008155246,
+        3.0991844754,
+        3.0991844754
+      ],
+      "uniform_tightness_err": 0.1983689507351294,
+      "is_uniform_tight": false,
+      "abs_ip_clusters": [
+        {
+          "value": 0.0,
+          "count": 6
+        },
+        {
+          "value": 0.0755332996,
+          "count": 4
+        },
+        {
+          "value": 0.1154435967,
+          "count": 4
+        },
+        {
+          "value": 0.1252173588,
+          "count": 4
+        },
+        {
+          "value": 0.1400890947,
+          "count": 4
+        },
+        {
+          "value": 0.1585189664,
+          "count": 4
+        },
+        {
+          "value": 0.1824882365,
+          "count": 4
+        },
+        {
+          "value": 0.3267172391,
+          "count": 4
+        },
+        {
+          "value": 0.3553955573,
+          "count": 4
+        },
+        {
+          "value": 0.4444691598,
+          "count": 4
+        },
+        {
+          "value": 0.5753620651,
+          "count": 4
+        },
+        {
+          "value": 0.5783256649,
+          "count": 4
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.0061309904,
+          "count": 28
+        },
+        {
+          "value": 0.0067139931,
+          "count": 4
+        },
+        {
+          "value": 0.0072799403,
+          "count": 8
+        },
+        {
+          "value": 0.0073623842,
+          "count": 4
+        },
+        {
+          "value": 0.0079072076,
+          "count": 4
+        },
+        {
+          "value": 0.008066203,
+          "count": 4
+        },
+        {
+          "value": 0.0092805646,
+          "count": 4
+        },
+        {
+          "value": 0.0097046488,
+          "count": 4
+        },
+        {
+          "value": 0.0112746619,
+          "count": 4
+        },
+        {
+          "value": 0.0124840577,
+          "count": 4
+        }
+      ],
+      "sqp_accepted_steps": 42
+    },
+    "orbit_partition": [
+      4,
+      4,
+      4
+    ],
+    "distinct_polished_basins": [
+      0.005770779296,
+      0.004899949551,
+      0.004775141641,
+      0.004423205686
+    ],
+    "funtf_min_vol": 0.005673740895449222,
+    "funtf_tight_err": 3.2299509990385156e-15,
+    "tightness_breaking_gain_pct": 8.059,
+    "breaks_uniform_tightness": true,
+    "quantized_9dec_score_1e18": 6130990342022316,
+    "quantized_9dec_score_float": 0.006130990342022316
+  },
+  {
+    "d": 5,
+    "n": 12,
+    "is_p65_live": true,
+    "elapsed_sec": 25.19,
+    "live_p65_score": 0.006479851665321229,
+    "unconstrained": {
+      "d": 5,
+      "n": 12,
+      "num_subsets": 792,
+      "min_vol": 0.006479851665428436,
+      "max_vol": 0.3748231977942496,
+      "ratio_max_min": 57.844410203712116,
+      "cauchy_binet_ub": 0.10053818181818179,
+      "rank2_ub": 0.02090797005784725,
+      "tower_ub": 0.018433040777965794,
+      "tower_source": "Tower Phi_tilde(3,10)",
+      "ratio_to_cb": 0.06445164959464773,
+      "ratio_to_tower": 0.35153460264538783,
+      "active_count": 126,
+      "active_support_count": 126,
+      "kkt_residual": 1.356849685414671e-14,
+      "john_weights": [
+        0.46953447,
+        0.46953447,
+        0.46953447,
+        0.46953447,
+        0.46953447,
+        0.46953447,
+        0.36379886,
+        0.36379886,
+        0.36379886,
+        0.36379886,
+        0.36379886,
+        0.36379886
+      ],
+      "john_weight_spread": 0.10573560448392527,
+      "john_identity_err": 1.198604612827857e-12,
+      "frame_op_eigs": [
+        2.1708203932,
+        2.1708203932,
+        2.4875388203,
+        2.4875388203,
+        2.683281573
+      ],
+      "uniform_tightness_err": 0.447907494917231,
+      "is_uniform_tight": false,
+      "abs_ip_clusters": [
+        {
+          "value": 0.059152652,
+          "count": 3
+        },
+        {
+          "value": 0.1144883495,
+          "count": 6
+        },
+        {
+          "value": 0.1440646755,
+          "count": 6
+        },
+        {
+          "value": 0.3212710415,
+          "count": 12
+        },
+        {
+          "value": 0.3247271509,
+          "count": 12
+        },
+        {
+          "value": 0.3686480943,
+          "count": 12
+        },
+        {
+          "value": 0.4007934385,
+          "count": 3
+        },
+        {
+          "value": 0.4436679562,
+          "count": 6
+        },
+        {
+          "value": 0.6440646755,
+          "count": 6
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.0064798517,
+          "count": 126
+        },
+        {
+          "value": 0.0109977621,
+          "count": 18
+        },
+        {
+          "value": 0.0259194067,
+          "count": 84
+        },
+        {
+          "value": 0.0343611995,
+          "count": 126
+        },
+        {
+          "value": 0.0706843403,
+          "count": 126
+        },
+        {
+          "value": 0.1199671844,
+          "count": 126
+        },
+        {
+          "value": 0.1822097318,
+          "count": 42
+        },
+        {
+          "value": 0.2036112281,
+          "count": 42
+        },
+        {
+          "value": 0.2827373613,
+          "count": 84
+        },
+        {
+          "value": 0.3748231978,
+          "count": 18
+        }
+      ]
+    },
+    "orbit_partition": [
+      6,
+      6
+    ],
+    "distinct_polished_basins": [
+      0.006479851665,
+      0.003209351509
+    ],
+    "funtf_min_vol": 0.005202160358778565,
+    "funtf_tight_err": 2.5145893377652306e-15,
+    "tightness_breaking_gain_pct": 24.5608,
+    "breaks_uniform_tightness": true,
+    "quantized_9dec_score_1e18": 6479851598834996,
+    "quantized_9dec_score_float": 0.006479851598834997
+  },
+  {
+    "d": 4,
+    "n": 14,
+    "is_p65_live": true,
+    "elapsed_sec": 14.35,
+    "live_p65_score": 0.001993852347519889,
+    "unconstrained": {
+      "d": 4,
+      "n": 14,
+      "num_subsets": 1001,
+      "min_vol": 0.0019938523475289305,
+      "max_vol": 0.8467480187718182,
+      "ratio_max_min": 424.6794000675278,
+      "cauchy_binet_ub": 0.14991258741258742,
+      "rank2_ub": 0.018410771835712155,
+      "tower_ub": 0.018410771835712155,
+      "tower_source": "Rank-2 gamma(12)",
+      "ratio_to_cb": 0.013300099624332923,
+      "ratio_to_tower": 0.10829814009542883,
+      "active_count": 42,
+      "active_support_count": 42,
+      "kkt_residual": 2.3810735674816027e-14,
+      "john_weights": [
+        0.28322503,
+        0.28322503,
+        0.28322503,
+        0.28322503,
+        0.28322503,
+        0.28322503,
+        0.28322503,
+        0.28820354,
+        0.28820354,
+        0.28820354,
+        0.28820354,
+        0.28820354,
+        0.28820354,
+        0.28820354
+      ],
+      "john_weight_spread": 0.004978503256355071,
+      "john_identity_err": 4.1621550178278215e-12,
+      "frame_op_eigs": [
+        3.4736920044,
+        3.4736920044,
+        3.5263079956,
+        3.5263079956
+      ],
+      "uniform_tightness_err": 0.05261599110632642,
+      "is_uniform_tight": false,
+      "abs_ip_clusters": [
+        {
+          "value": 0.0,
+          "count": 7
+        },
+        {
+          "value": 0.0969784754,
+          "count": 14
+        },
+        {
+          "value": 0.1262674207,
+          "count": 14
+        },
+        {
+          "value": 0.1676412381,
+          "count": 7
+        },
+        {
+          "value": 0.2716306345,
+          "count": 7
+        },
+        {
+          "value": 0.4454346865,
+          "count": 14
+        },
+        {
+          "value": 0.524600007,
+          "count": 7
+        },
+        {
+          "value": 0.562251007,
+          "count": 7
+        },
+        {
+          "value": 0.7906203725,
+          "count": 7
+        },
+        {
+          "value": 0.8569587689,
+          "count": 7
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.0019938523,
+          "count": 42
+        },
+        {
+          "value": 0.002232002,
+          "count": 7
+        },
+        {
+          "value": 0.0025166989,
+          "count": 14
+        },
+        {
+          "value": 0.0027347306,
+          "count": 7
+        },
+        {
+          "value": 0.0041071338,
+          "count": 14
+        },
+        {
+          "value": 0.0041634548,
+          "count": 14
+        },
+        {
+          "value": 0.0049395596,
+          "count": 14
+        },
+        {
+          "value": 0.00627805,
+          "count": 14
+        },
+        {
+          "value": 0.0079754094,
+          "count": 14
+        },
+        {
+          "value": 0.0093283803,
+          "count": 14
+        }
+      ],
+      "sqp_accepted_steps": 3
+    },
+    "orbit_partition": [
+      7,
+      7
+    ],
+    "distinct_polished_basins": [
+      0.001993852348
+    ],
+    "funtf_min_vol": 0.001895964021570666,
+    "funtf_tight_err": 3.689885005649354e-15,
+    "tightness_breaking_gain_pct": 5.163,
+    "breaks_uniform_tightness": true,
+    "quantized_9dec_score_1e18": 1993852315022575,
+    "quantized_9dec_score_float": 0.0019938523150225757
+  },
+  {
+    "d": 5,
+    "n": 14,
+    "is_p65_live": true,
+    "elapsed_sec": 57.35,
+    "live_p65_score": 0.000579079602433763,
+    "unconstrained": {
+      "d": 5,
+      "n": 14,
+      "num_subsets": 2002,
+      "min_vol": 0.0005883576746817661,
+      "max_vol": 0.6085523543128856,
+      "ratio_max_min": 1034.323814407694,
+      "cauchy_binet_ub": 0.0859658741258741,
+      "rank2_ub": 0.01240616255869262,
+      "tower_ub": 0.01240616255869262,
+      "tower_source": "Rank-2 gamma(11)",
+      "ratio_to_cb": 0.0068440841283166996,
+      "ratio_to_tower": 0.04742463045267143,
+      "active_count": 44,
+      "active_support_count": 44,
+      "kkt_residual": 2.852684170204437e-11,
+      "john_weights": [
+        0.34596782,
+        0.43101228,
+        0.32505406,
+        0.27700794,
+        0.27700794,
+        0.32505406,
+        0.27700794,
+        0.27700794,
+        0.45369298,
+        0.45369298,
+        0.32505406,
+        0.45369298,
+        0.45369298,
+        0.32505406
+      ],
+      "john_weight_spread": 0.17668503907668542,
+      "john_identity_err": 3.4878107279457697e-08,
+      "frame_op_eigs": [
+        2.6371067913,
+        2.6371067915,
+        2.6520195212,
+        2.7429525457,
+        3.3308143503
+      ],
+      "uniform_tightness_err": 0.5999874194311637,
+      "is_uniform_tight": false,
+      "abs_ip_clusters": [
+        {
+          "value": 0.0074962031,
+          "count": 4
+        },
+        {
+          "value": 0.0103087823,
+          "count": 4
+        },
+        {
+          "value": 0.0265616212,
+          "count": 4
+        },
+        {
+          "value": 0.0430043714,
+          "count": 2
+        },
+        {
+          "value": 0.0773086753,
+          "count": 4
+        },
+        {
+          "value": 0.1454025107,
+          "count": 4
+        },
+        {
+          "value": 0.1592422376,
+          "count": 4
+        },
+        {
+          "value": 0.211769134,
+          "count": 4
+        },
+        {
+          "value": 0.2416906742,
+          "count": 2
+        },
+        {
+          "value": 0.2802457052,
+          "count": 4
+        },
+        {
+          "value": 0.289211712,
+          "count": 4
+        },
+        {
+          "value": 0.3272957391,
+          "count": 4
+        }
+      ],
+      "vol_clusters": [
+        {
+          "value": 0.0005883577,
+          "count": 44
+        },
+        {
+          "value": 0.0006525374,
+          "count": 4
+        },
+        {
+          "value": 0.0007735216,
+          "count": 4
+        },
+        {
+          "value": 0.0007949845,
+          "count": 4
+        },
+        {
+          "value": 0.0008137251,
+          "count": 4
+        },
+        {
+          "value": 0.0008268513,
+          "count": 4
+        },
+        {
+          "value": 0.0009462978,
+          "count": 4
+        },
+        {
+          "value": 0.0009666519,
+          "count": 4
+        },
+        {
+          "value": 0.0011275221,
+          "count": 4
+        },
+        {
+          "value": 0.0011794622,
+          "count": 4
+        }
+      ],
+      "sqp_accepted_steps": 16
+    },
+    "orbit_partition": [
+      4,
+      4,
+      4,
+      1,
+      1
+    ],
+    "distinct_polished_basins": [
+      0.000588357675,
+      0.000534510055,
+      0.000523486979,
+      0.000518262727
+    ],
+    "funtf_min_vol": 0.0005396576015045563,
+    "funtf_tight_err": 2.403937863619328e-15,
+    "tightness_breaking_gain_pct": 9.0243,
+    "breaks_uniform_tightness": true,
+    "quantized_9dec_score_1e18": 588357657666677,
+    "quantized_9dec_score_float": 0.0005883576576666778
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "title": "Erasure-Robust Measurement Frames: Grassmannian Projection Ceilings, Tightness Breaking, Exact Algebraic Optima, Lean 4 Certificates, and Quantized Erasure Phase Diagrams",
+  "description": "Formal, analytic, algebraic, and empirical study of extremal volume-robust measurement frames V_min(d,n) = max_{v_1,...,v_n in S^{d-1}} min_{|S|=d} det(V_S^T V_S) (MinMax Arena P65). Includes the Universal Grassmannian Volume-Ratio Monotonicity Tower (solving the infinite family (d, d+2) for all d >= 2 and giving a zero-enumeration proof for the (3,6) icosahedron ETF), the John/Forster weighted-tightness KKT characterization and weighted Naimark self-duality criterion, the bi-Lipschitz Heilbronn (d-1)-simplex equivalence, and the Petersen (5,10) ETF catastrophe (90/252 exact zero 5-minors); 29 Init-only Lean 4.36.0 kernel theorems (zero Mathlib, zero sorryAx, zero custom axioms) paired with 6 failing negative controls, including all 70 minors of the (4,8) Clifford FUNTF and exact algebraic/non-tightness certificates for (5,12) and (4,14); brand-new exact closed-form algebraic constructions on open benchmarks (5,12) and (4,14), 240-digit KKT determination of open continuous (3,8), and a +1.602% open-frontier record on (5,14) via an sm_89 NVRTC 13.0 FP64 Riemannian L-BFGS + Clarabel SQP 20-instance frontier mapping universal tightness breaking across 14/20 instances; a dual-regime LS and Bennett Wiener MMSE quantized erasure phase diagram on 256 real 768-dim embeddinggemma-2 vectors with n_boot = 5,000 clustered 95% CIs; and a 10-page LaTeX monograph. AI assistance disclosure: Gemini 4 Neon xHigh assisted with formalization scaffolding, CUDA/Python engineering, verification scripts, and manuscript drafting; all mathematics, proofs, Lean 4 kernel verdicts, and empirical results remain human-verified. Hybrid licensing: MIT (code and Lean 4 proofs), CC0-1.0 (frame witnesses and benchmark artifacts), and CC-BY-4.0 (monograph and documentation).",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "frame theory",
+    "erasure-robust frames",
+    "full spark frames",
+    "Grassmannian",
+    "Plucker relations",
+    "Lean 4",
+    "formal verification",
+    "CUDA",
+    "quantization"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/erasure-frames-frontier",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

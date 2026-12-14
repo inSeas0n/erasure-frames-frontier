@@ -1,0 +1,9 @@
+name = "erasure_frames"
+version = "1.0.0"
+defaultTargets = ["ErasureFrames", "ErasureCertificates"]
+
+[[lean_lib]]
+name = "ErasureFrames"
+
+[[lean_lib]]
+name = "ErasureCertificates"

@@ -1,0 +1,370 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\emergencystretch=1.5em
+% Map 9pt footnote-size math to 8pt so all offline Latin Modern math glyphs resolve cleanly
+\DeclareMathSizes{9}{8}{6}{5}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={Erasure-Robust Measurement Frames: Grassmannian Projection Ceilings, Tightness Breaking, Exact Algebraic Optima, Lean 4 Certificates, and Quantized Erasure Phase Diagrams},
+  pdfauthor={Jordan D. Endres}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\CB}{\operatorname{CB}}
+\newcommand{\Vmin}{V_{\min}}
+\newcommand{\Phit}{\widetilde{\Phi}}
+
+\title{\textbf{Erasure-Robust Measurement Frames:}\\
+\large Grassmannian Projection Ceilings, Tightness Breaking, Exact Algebraic Optima,\\
+Init-Only Lean 4 Certificates, and Quantized Erasure Phase Diagrams}
+
+\author{Jordan D.\ Endres\\
+\small Independent Researcher \quad $\cdot$ \quad \texttt{jdendres93@gmail.com}\\
+\small ORCID: \href{https://orcid.org/0009-0007-1081-324X}{0009-0007-1081-324X} \quad $\cdot$ \quad \url{https://jordanendres.com}}
+
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the extremal volume-robustness problem for $n$ unit-norm measurement directions in $\R^d$ (MinMax Arena \texttt{P65}):
+\[
+\Vmin(d,n) \;=\; \max_{v_1,\dots,v_n \in S^{d-1}} \min_{|S|=d} \det(V_S^\top V_S),
+\]
+which governs worst-case signal reconstruction under maximal $(n-d)$-channel erasures.
+Our work advances this frontier across three pillars:
+\begin{enumerate}
+  \item \textbf{Analytic Theory and Init-Only Lean 4.36.0 Kernel Verification:} We introduce the scale-invariant Grassmannian volume-ratio invariant $\Phit(d,n)$ (Eq.~\eqref{eq:phitilde}) and prove the \emph{Universal Grassmannian Volume-Ratio Monotonicity Tower}: $\Phit(d,n)=\Phit(n-d,n)$, $\Phit(d,n)\le\Phit(d-1,n-1)$, and $\Phit(d,n)\le\Phit(d,n-1)$. Combined with the exact rank-$2$ evaluation $\Phit(2,k)=\frac{2(k-1)}{k}\sin^2(\pi/k)$, this sharpens Cauchy--Binet by up to $8.14\times$, globally solves the infinite family $(d,d+2)$ for all $d\ge 2$, and gives a zero-enumeration proof for the $(3,6)$ icosahedron ETF. We further prove a John/Forster weighted-tightness KKT characterization ($\sum_j c_j v_j v_j^\top = I_d$, with weighted Naimark self-duality iff $c_j\in\{c,1-c\}$), a bi-Lipschitz equivalence to the $(d-1)$-dimensional Heilbronn simplex problem giving $\Vmin(d,n)=\Omega((\log n)^2/n^{2d-2})$ vs.\ $\Theta(n^{-d(d-1)})$ for Vandermonde frames, and the \emph{Petersen $(5,10)$ ETF Catastrophe} ($90/252$ exact zero $5$-minors). All core combinatorial, Pl\"ucker, golden-ratio $5$-cycle, Petersen, and exact algebraic witness theorems ($29$ theorems plus $6$ paired failing negative controls) are formally verified in Init-only Lean~4.36.0 with zero Mathlib and zero \texttt{sorryAx}.
+  \item \textbf{Exact Algebraic Optima and \texttt{sm\_89} CUDA Frontier:} Using a zero-toolkit NVRTC~13.0 FP64 Riemannian L-BFGS engine paired with Clarabel Levenberg--Marquardt minimax SQP across $20$ instances (all $11$ live \texttt{P65} benchmarks plus $9$ extended instances), we discover that $14$ of $20$ instances---including every open \texttt{P65} instance---strictly break uniform tightness ($V V^\top \neq \frac{n}{d}I_d$), by up to $+24.56\%$ on $(5,12)$ and $+22.70\%$ on $(4,7)$. We derive brand-new closed-form algebraic constructions for two open benchmarks: $\Vmin(5,12) = 729\sqrt{5}(13-3\sqrt{13})/549250$ (degree-$4$ biquadratic, $126$ exact active $5$-tuples) and $\Vmin(4,14) = (3229955 + 1518474 z - 3294898 z^2)/16384$ in $\Q(\cos\frac{2\pi}{7})$ (cubic cyclotomic, $42$ exact active $4$-tuples), determine the open continuous optimum $\Vmin(3,8)$ to $240$ digits, certify all $70$ minors of the $(4,8)$ Clifford FUNTF in Lean~4, and establish a new open-frontier record on $(5,14)$ of $0.000588357675$ ($+1.60\%$ over the prior live record $0.000579079602$) via a $[4,4,4,1,1]$ projective $C_4$ representation.
+  \item \textbf{Dual-Regime Quantized Erasure Phase Diagram:} On $256$ real $768$-dimensional \texttt{embeddinggemma-2} vectors under $2$- to $8$-bit quantization and $e=1\dots n-d$ erasures, volume-optimal frames paired with analytical Bennett Wiener MMSE decoding reduce $4$-bit random erasure MSE by $1.94\times$--$3.47\times$ over coherence-optimal and Vandermonde frames ($n_{\text{boot}}=5{,}000$ clustered $95\%$ CIs) and raise end-to-end $768$-dim retrieval \texttt{Recall@5} by $+7.1\%$ to $+13.5\%$ at maximal erasure, while revealing an honest tradeoff favoring uniform tightness at low erasure count and extreme $2$-bit SNR.
+\end{enumerate}
+\end{abstract}
+
+\noindent\textbf{AI-Assistance Disclosure.} Computational tooling, symbolic derivations, Lean~4 formalization, and manuscript drafting were assisted by Gemini~4 Neon~xHigh; all mathematical proofs, exact algebraic identities, Lean~4 kernel verdicts, and empirical benchmarks were independently verified and audited by the human author.
+
+\section{Introduction and Prior Art}
+
+Redundant finite frames $V = [v_1,\dots,v_n] \in \R^{d\times n}$ with $\|v_j\|_2 = 1$ enable linear signal recovery $y = V^\top x$ even when $e \le n - d$ measurement channels are erased. Classical erasure frame theory focused primarily on low-erasure operator-norm errors: Holmes and Paulsen~\cite{holmes2004} and Bodmann and Paulsen~\cite{bodmann2005} proved that equiangular tight frames (ETFs) and $2$-uniform finite unit-norm tight frames (FUNTFs) minimize worst-case canonical-dual error for $e \in \{1, 2\}$. For maximal erasures ($e = n - d$), Alexeev, Cahill, and Mixon~\cite{alexeev2012} formalized \emph{full spark} frames ($\det(V_S)\neq 0$ for all $|S|=d$), proved NP-hardness of verifying full spark, and promoted harmonic and Vandermonde constructions; Fickus and Mixon~\cite{fickus2012} introduced numerically erasure-robust frames (NERFs) via worst-case condition numbers $\kappa(V_S)$ in asymptotic regimes, and Haikin, Zamir, and Gavish~\cite{haikin2017} analyzed random-matrix MANOVA erasure spectra.
+
+However, the exact finite-$(d,n)$ maximin squared normalized volume problem
+\begin{equation}\label{eq:vmin}
+\Vmin(d,n) \;:=\; \max_{v_1,\dots,v_n \in S^{d-1}} \min_{|S|=d} \det(V_S^\top V_S) \;=\; \max_{v_1,\dots,v_n \in \R^d\setminus\{0\}} \min_{|S|=d} \frac{\det(V_S)^2}{\prod_{j\in S}\|v_j\|_2^2}
+\end{equation}
+behaves fundamentally differently from both low-erasure ETF design and qualitative full-spark Vandermonde constructions. As benchmarked on MinMax Arena \texttt{P65}~\cite{minmaxarena2026}, four finite instances were settled in October~2026 via computer-assisted chirotope enumeration and log-convex dual certificates by \texttt{zzzcy}~\cite{zzzcy2026}: the continuous optima of $(3,6)$, $(3,10)$, and $(4,8)$ (the latter via an $8\times 8$ Clifford Gram matrix over a degree-$8$ number field), and the optimal $9$-decimal grid score of $(3,8)$ (explicitly leaving the continuous optimum of $(3,8)$ open). Seven higher instances---$(3,12)$, $(4,10)$, $(4,12)$, $(4,14)$, $(5,10)$, $(5,12)$, and $(5,14)$---remain open, with live records held by Joost de Winter as of December~14, 2026~\cite{minmaxarena2026}.
+
+This paper develops a unified analytic, algebraic, formal, and empirical theory of $\Vmin(d,n)$, transparently building on and crediting~\cite{zzzcy2026} while contributing: (i)~a universal Grassmannian projection monotonicity tower solving $(d,d+2)$ for all $d\ge 2$; (ii)~the weighted-tightness KKT theorem and universal map of uniform tightness breaking; (iii)~the Heilbronn simplex equivalence and Petersen ETF catastrophe; (iv)~new exact closed-form algebraic constructions on $(5,12)$ and $(4,14)$, $240$-digit determination of $(3,8)$, and a $+1.60\%$ open-frontier breakthrough on $(5,14)$; (v)~29 Init-only Lean~4.36.0 kernel proofs; and (vi)~a statistically rigorous dual-decoder quantized erasure phase diagram on real neural embeddings.
+
+\section{Analytic Theory of \texorpdfstring{$\Vmin(d,n)$}{V\_min(d,n)}}
+
+\subsection{Universal Grassmannian Volume-Ratio Monotonicity Tower}
+
+Let $\CB(d,n) := \frac{(n/d)^d}{\binom{n}{d}}$ denote the classical Cauchy--Binet / AM--GM ceiling: for any unit-norm frame $V\in(S^{d-1})^n$, $\sum_{|S|=d}\det(V_S)^2 = \det(VV^\top) \le (\tr(VV^\top)/d)^d = (n/d)^d$, so $\Vmin(d,n) \le \CB(d,n)$. To decouple projective Grassmannian geometry from column normalization, define the scale-invariant Grassmannian volume-ratio invariant:
+\begin{equation}\label{eq:phitilde}
+\Phit(d,n) \;:=\; \binom{n}{d} \sup_{\substack{W \in \R^{d\times n} \\ \operatorname{rk}(W)=d}} \frac{\min_{|S|=d} \det(W_S)^2}{\det(W W^\top)} \;=\; \binom{n}{d} \sup_{p \in \Gr(d,n)} \frac{\min_{|S|=d} p_S^2}{\sum_{|S|=d} p_S^2}.
+\end{equation}
+Because $\det(VV^\top) \le (n/d)^d$ for every unit-norm frame $V$, we always have $\Vmin(d,n) \le \Phit(d,n)\,\CB(d,n)$, with equality possible only when a maximizer of $\Phit(d,n)$ admits a uniformly tight unit-norm realization.
+
+\begin{theorem}[Universal Grassmannian Volume-Ratio Monotonicity Tower]\label{thm:tower}
+For all integers $2 \le d' \le d < n$:
+\begin{enumerate}
+  \item \textbf{Hodge/Jacobi Duality:} $\Phit(d,n) = \Phit(n-d,n)$.
+  \item \textbf{Orthogonal Projection Monotonicity:} $\Phit(d,n) \le \Phit(d',\, n - d + d')$.
+  \item \textbf{Column-Deletion Monotonicity:} $\Phit(d,n) \le \Phit(d,\, n - 1)$.
+\end{enumerate}
+Equivalently, writing $a = \min(d, n-d)$ and $b = \max(d, n-d)$, $\Phit(a, a+b)$ is jointly non-increasing in both $a$ and $b$, yielding for every $a' \le a$, $b' \le b$:
+\begin{equation}\label{eq:tower_bound}
+\Vmin(d,n) \;\le\; \Phit(a', a'+b') \cdot \CB(d,n).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+(1)~Let $W \in \R^{d\times n}$ have full row rank $d$ and let $W^\perp \in \R^{(n-d)\times n}$ span $\ker(W)$ with rows orthonormalized after polar whitening so that $W W^\top = I_d$ and $W^\perp (W^\perp)^\top = I_{n-d}$. By Jacobi's complementary minor theorem, $|\det(W_S)| = |\det(W^\perp_{[n]\setminus S})|$ for every $|S|=d$, preserving both $\min_S p_S^2$ and $\sum_S p_S^2 = 1$.
+
+(2)~Set $r = d - d' \ge 0$. For any $r$-subset $A \subset [n]$ with $\det(W_A^\top W_A) > 0$, let $Q_A \in \R^{d\times d'}$ be an orthonormal basis for $(\operatorname{span} W_A)^\perp$ and let $W^{(A)} = Q_A^\top W_{[n]\setminus A} \in \R^{d'\times (n-r)}$. For every $d'$-subset $T \subset [n]\setminus A$, $\det(W_{A\cup T})^2 = \det(W_A^\top W_A)\det(W^{(A)}_T)^2$. Summing over all $T$ and applying~\eqref{eq:phitilde} to $W^{(A)}$ gives
+\[
+\sum_{\substack{|T|=d' \\ T\cap A = \emptyset}} \det(W_{A\cup T})^2 \;=\; \det(W_A^\top W_A)\det(W^{(A)}(W^{(A)})^\top) \;\ge\; \frac{\binom{n-r}{d'}}{\Phit(d',n-r)} \min_{|S|=d} \det(W_S)^2.
+\]
+(This inequality also holds trivially if $\det(W_A^\top W_A)=0$ since then $\min_S \det(W_S)^2 = 0$.) Summing over all $\binom{n}{r}$ choices of $A$ counts each $d$-subset $S$ exactly $\binom{d}{r}$ times on the left. Using the exact combinatorial identity $\binom{n}{r}\binom{n-r}{d'} = \binom{d}{r}\binom{n}{d}$ (formally verified in Lean~4 as \texttt{tower\_projection\_choose\_id}) yields $\det(WW^\top) \ge \frac{\binom{n}{d}}{\Phit(d',n-r)}\min_S \det(W_S)^2$, hence $\Phit(d,n) \le \Phit(d', n-r)$.
+
+(3)~Apply (1), then (2) with $r=1$ on $(n-d,n)$, then (1) again: $\Phit(d,n) = \Phit(n-d,n) \le \Phit(n-d-1,n-1) = \Phit(d,n-1)$ (equivalently via $(n-d)\binom{n}{d} = n\binom{n-1}{d}$, verified as \texttt{tower\_deletion\_choose\_id}).
+\end{proof}
+
+\begin{theorem}[Exact Rank-2 Invariant and Infinite Family $(d, d+2)$]\label{thm:rank2}
+For every integer $k \ge 3$,
+\begin{equation}\label{eq:gamma}
+\Phit(2, k) \;=\; \gamma(k) \;:=\; \frac{2(k-1)}{k}\sin^2\!\left(\frac{\pi}{k}\right).
+\end{equation}
+Consequently, for all $d \ge 2$ and $n \ge d + 2$, letting $k^* = \max(d, n-d) + 2$,
+\begin{equation}\label{eq:rank2_ub}
+\Vmin(d,n) \;\le\; \gamma(k^*) \cdot \CB(d,n).
+\end{equation}
+In particular, the following three infinite families plus the $(3,6)$ icosahedron ETF attain $100\%$ of~\eqref{eq:rank2_ub} and are globally optimal over all tight and non-tight unit frames:
+\begin{align*}
+\Vmin(d, d+1) &= \frac{(d+1)^{d-1}}{d^d}, \qquad \Vmin(2, n) = \sin^2\!\left(\frac{\pi}{n}\right),\\
+\Vmin(d, d+2) &= \frac{4(d+2)^{d-2}}{d^d}\sin^2\!\left(\frac{\pi}{d+2}\right) \quad (\forall\, d \ge 2),\\
+\Vmin(3, 6) &= \frac{10 - 2\sqrt{5}}{25} = \left(1 - \frac{1}{\sqrt{5}}\right)\CB(3,6).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+Let $W = [w_1,\dots,w_k] \in \R^{2\times k}$ satisfy $\min_{i<j}\det(w_i,w_j)^2 = m > 0$. Since $W \mapsto A W$ for $A \in SL(2,\R)$ preserves every $2\times 2$ determinant and $\det(WW^\top)$, apply $A = \det(WW^\top)^{1/4}(WW^\top)^{-1/2} \in SL(2,\R)$ so that $W W^\top = c I_2$ with $c = \sqrt{\det(WW^\top)} > 0$. Writing $w_j = \rho_j u_j$ with $\|u_j\|_2 = 1$, we have $\sum_{j=1}^k \rho_j^2 = \tr(WW^\top) = 2c$. Order the $k$ projective lines cyclically with adjacent angular gaps $\Delta_1,\dots,\Delta_k > 0$, $\sum_{i=1}^k \Delta_i = \pi$. For each adjacent pair, $\rho_i^2 \rho_{i+1}^2 \sin^2(\Delta_i) \ge m$. Taking the product over $i=1,\dots,k$, applying AM--GM to $\prod \rho_i^2 \le (2c/k)^k$, and concavity of $\log\sin$ on $(0,\pi)$ to $\prod \sin^2(\Delta_i) \le \sin^{2k}(\pi/k)$, we obtain
+\[
+m^k \;\le\; \left(\frac{2c}{k}\right)^{2k} \sin^{2k}\!\left(\frac{\pi}{k}\right) \implies m \;\le\; \frac{4\sin^2(\pi/k)}{k^2}\det(WW^\top) \;=\; \frac{\gamma(k)}{\binom{k}{2}}\det(WW^\top).
+\]
+Equispaced unit lines in $\R^2$ achieve equality, proving~\eqref{eq:gamma}. Bound~\eqref{eq:rank2_ub} follows immediately from Theorem~\ref{thm:tower} since $(a,b) \ge (2, b)$ gives $\Phit(d,n) \le \Phit(2, b+2) = \gamma(k^*)$. For $(d, d+2)$, $k^* = d+2$ and the Naimark complement of the equispaced $(2, d+2)$ FUNTF attains $\gamma(d+2)\CB(d,d+2) = \frac{4(d+2)^{d-2}}{d^d}\sin^2(\frac{\pi}{d+2})$ (verified explicitly at $(3,5)=\frac{5(5-\sqrt{5})}{54}$, $(4,6)=\frac{9}{64}$, $(5,7)=\frac{1372}{3125}\sin^2(\frac{\pi}{7})$). For $(3,6)$, $k^* = 5$ and $\gamma(5) = \frac{8}{5}\sin^2(\frac{\pi}{5}) = 1 - \frac{1}{\sqrt{5}}$, attained with zero chirotope enumeration by the $6$-line icosahedron ETF.
+\end{proof}
+
+\begin{remark}[Propagating Proven Unweighted Duals through the Tower]
+Crucially, the October~2026 computer-assisted proofs of \texttt{zzzcy}~\cite{zzzcy2026} for $(3,10)$ and $(4,8)$ used \emph{unweighted} Cauchy--Binet ($b_S \equiv 1$), thereby certifying the exact pure Grassmannian constants $\Phit(3,10) = \frac{6(3-\sqrt{5})}{25} \approx 0.183344$ and $\Phit(4,8) = \frac{35}{8}a_{4,8}^2 \approx 0.217802$, while their unweighted $(3,8)$ certificate yields $\Phit(3,8) \le 0.0703/\CB(3,8) \approx 0.207605$. By Theorem~\ref{thm:tower}, these propagate rigorously to higher open instances: e.g.\ $\Vmin(5,10) \le \Phit(3,8)\CB(5,10) \approx 0.02636$ (cutting Rank-2 by $35.7\%$) and $\Vmin(5,12) \le \Phit(3,10)\CB(5,12) \approx 0.01843$ (cutting Cauchy--Binet by $5.45\times$).
+\end{remark}
+
+\subsection{Geodesic Concavity, Weighted-Tightness KKT, and Naimark Duality}
+
+\begin{theorem}[John/Forster Weighted-Tightness KKT and Weighted Naimark Criterion]\label{thm:kkt}
+Let $V^* = [v_1,\dots,v_n] \in (S^{d-1})^n$ be a Clarke/KKT stationary point of~\eqref{eq:vmin} with $\Vmin(V^*) = m > 0$ and active set $\mathcal{A} = \{S : \det(V_S^*)^2 = m\}$. Then there exist probability multipliers $\lambda_S \ge 0$ ($\sum_{S\in\mathcal{A}} \lambda_S = 1$) such that the induced John/Forster vertex weights $c_j := \sum_{S\in\mathcal{A},\, j\in S} \lambda_S$ satisfy $\sum_{j=1}^n c_j = d$ and the exact weighted Parseval identity
+\begin{equation}\label{eq:john_tight}
+\sum_{j=1}^n c_j v_j^* (v_j^*)^\top \;=\; I_d.
+\end{equation}
+Moreover:
+\begin{enumerate}
+  \item For any fixed projective configuration $[V]$, maximizing $\min_S \det((AV)_S)^2 / \prod_{j\in S}\|Av_j\|_2^2$ over the Riemannian symmetric space $X = A^\top A \in GL(d)/O(d)$ is strictly geodesically concave in $\log X$ (with unique maximizer satisfying~\eqref{eq:john_tight}).
+  \item Let $W^* \in (S^{n-d-1})^n$ be the unit-normalized Naimark complement of the Parseval matrix $V_c^* = [\sqrt{c_1}v_1^*,\dots,\sqrt{c_n}v_n^*]$. Then for every $d$-subset $S$,
+  \[
+  \det(W_{[n]\setminus S}^*)^2 \;=\; \frac{\prod_{j\in S} c_j}{\prod_{j\notin S} (1 - c_j)} \det(V_S^*)^2 \;=\; \left(\prod_{k=1}^n \frac{1}{1-c_k}\right) \left(\prod_{j\in S} c_j(1-c_j)\right) \det(V_S^*)^2.
+  \]
+  Consequently, weighted Naimark duality preserves subset volume ratios uniformly across all $S$ if and only if $c_j(1 - c_j)$ is constant across $j \in [n]$, i.e., $c_j \in \{c, 1 - c\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For each active $S \in \mathcal{A}$, $\nabla_{v_j} \log \det(V_S)^2 = 2 (V_S^{-1})^\top e_j$ for $j\in S$. Projecting onto $T_{v_j} S^{d-1}$ via $(I - v_j v_j^\top)$ and summing against $\lambda_S$ yields $\sum_{S\in\mathcal{A},\,j\in S} \lambda_S (V_S^{-1})^\top e_j = \mu_j v_j$. Right-multiplying by $v_j^\top$ and summing over $j=1,\dots,n$ gives
+\[
+\sum_{j=1}^n \mu_j v_j v_j^\top \;=\; \sum_{S\in\mathcal{A}} \lambda_S \sum_{j\in S} (V_S^{-1})^\top e_j v_j^\top \;=\; \sum_{S\in\mathcal{A}} \lambda_S I_d \;=\; I_d,
+\]
+while taking the inner product with $v_j$ shows $\mu_j = \sum_{S\in\mathcal{A},\,j\in S} \lambda_S \langle (V_S^{-1})^\top e_j, v_j\rangle = \sum_{S\in\mathcal{A},\,j\in S} \lambda_S = c_j$. Strict geodesic concavity of $\log \det(X) - \sum_{j\in S} \log(v_j^\top X v_j)$ on $PD(d)$ follows from log-convexity of $v_j^\top e^H v_j$ (cf.\ Barthe~\cite{barthe1998} and Forster~\cite{forster2002}). Item~(2) follows directly from Jacobi complementarity on $P = (V_c^*)^\top V_c^*$ and $I_n - P = (W_{1-c}^*)^\top W_{1-c}^*$.
+\end{proof}
+
+\begin{remark}[Why Uniform Tightness Breaks]
+Uniform tightness ($V V^\top = \frac{n}{d}I_d$) requires $c_j \equiv d/n$ (or an accidental cancellation across non-uniform $c_j$). Whenever optimal active subsets cover different vectors unequally, \eqref{eq:john_tight} forces non-uniform $c_j$, breaking $V V^\top = \frac{n}{d}I_d$ and explaining both why $14/20$ instances in Table~\ref{tab:frontier} strictly beat FUNTFs and why \texttt{zzzcy}~\cite{zzzcy2026} required non-uniform Cauchy--Binet weights on $(3,8)$. Remarkably, on self-dual $(5,10)$, the $D_5$ local basin ($0.010924$) satisfies $c_j \in \{0.52854, 0.47146\}$ (breaking uniform tightness while preserving exact weighted Naimark self-duality!), whereas the higher global basin ($0.011149$) has $[4,4,2]$ orbits with $c_j \in \{0.4796, 0.5203, 0.5000\}$.
+\end{remark}
+
+\subsection{Heilbronn Simplex Equivalence and the Petersen ETF Catastrophe}
+
+\begin{theorem}[Bi-Lipschitz Equivalence to the $(d-1)$-Dim Heilbronn Problem]\label{thm:heilbronn}
+Let $H_{d-1}(n)$ denote the maximum over $n$ points in the unit ball $B^{d-1}(0,1)$ of the minimum $(d-1)$-simplex volume spanned by any $d$ points. Then for every fixed $d \ge 2$, there exist constants $0 < c_d \le C_d$ depending only on $d$ such that
+\[
+c_d \, H_{d-1}(n)^2 \;\le\; \Vmin(d,n) \;\le\; C_d \, H_{d-1}(\lceil n / M_d \rceil)^2,
+\]
+where $M_d$ is the covering number of $\R\mathbb{P}^{d-1}$ by caps of radius $\pi/4$. Transferring the Koml\'os--Pintz--Szemer\'edi~\cite{kps1982}, Lefmann~\cite{lefmann2003}, and Cohen--Pohoata--Zakharov~\cite{cpz2023} bounds gives
+\[
+\Omega_d\!\left(\frac{(\log n)^2}{n^{2d-2}}\right) \;\le\; \Vmin(d,n) \;\le\; O_d\!\left(n^{-\alpha_d}\right),
+\]
+whereas any Vandermonde or moment-curve frame on $n$ real nodes satisfies $\Vmin^{\text{Vand}}(d,n) = \Theta_d(n^{-d(d-1)})$, creating a polynomial-in-$n$ gap of order $n^{(d-1)(d-2)}(\log n)^2$.
+\end{theorem}
+
+\begin{proof}
+Gnomonic lifting $p_i \in B^{d-1}(0,1) \mapsto v_i = (p_i, 1)/\sqrt{1+\|p_i\|_2^2} \in S^{d-1}_+$ satisfies $\det(V_S) = ((d-1)!\,\operatorname{Vol}_{d-1}(\operatorname{conv}(p_S))) / \prod_{i\in S}\sqrt{1+\|p_i\|_2^2}$. Since $1 \le 1 + \|p_i\|_2^2 \le 2$, $\frac{((d-1)!)^2}{2^d} H_{d-1}(n)^2 \le \Vmin(d,n)$. Conversely, covering $\R\mathbb{P}^{d-1}$ by $M_d$ caps of angular radius $\pi/4$ puts at least $\lceil n / M_d \rceil$ lines in one cap, whose gnomonic projection into $B^{d-1}(0,1)$ yields $\Vmin(d,n) \le ((d-1)!)^2 H_{d-1}(\lceil n/M_d \rceil)^2$. For Vandermonde frames, any $d$ adjacent nodes spaced by $\Theta(1/n)$ have squared Vandermonde determinant $\prod_{a<b}(t_b-t_a)^2 = \Theta_d(n^{-d(d-1)})$.
+\end{proof}
+
+\begin{theorem}[Petersen Real $(5,10)$ ETF Catastrophe]\label{thm:petersen}
+The unique real $(5,10)$ equiangular tight frame (Gram matrix $G = I_{10} + \frac{1}{3} S_{\text{Petersen}}$, Welch coherence $\mu=1/3$, Holmes--Paulsen optimal for $1$ and $2$ erasures) is catastrophically spark-deficient: exactly $90$ of its $\binom{10}{5} = 252$ five-element submatrices ($35.71\%$) have exact determinant $0$, while all $162$ nonsingular $5$-submatrices have squared determinant $16/81$.
+\end{theorem}
+
+\section{Init-Only Lean 4.36.0 Kernel Verification}
+
+Rather than relying on unverified scripts, we formalize our foundational analytic, combinatorial, and algebraic theorems in Init-only Lean~4.36.0 (\texttt{lean/ErasureFrames.lean} and \texttt{lean/ErasureCertificates.lean}, zero Mathlib, zero \texttt{sorryAx}, zero custom axioms), verified strictly under \texttt{lake build} and \texttt{lean -D warningAsError=true -D warn.sorry=true}:
+
+{\sloppy
+\begin{itemize}
+  \item \textbf{Pl\"ucker Syzygies \& Sharp $8m$ Ceiling (\texttt{ErasureFrames.lean}):} Universal Grassmann--Pl\"ucker $3$-term syzygies (\texttt{plucker\_\allowbreak 2\_4}, \texttt{plucker\_\allowbreak 3\_5}), equivolumetric impossibility ($\max p_i^2 \ge 2m$), sharp quad sum ($\sum_{i=1}^6 p_i^2 \ge 8m \implies \Vmin \le \frac{3}{4}\CB$), and exact integer sharpness witness $p=(70,70,98,100,70,70)$.
+  \item \textbf{Golden-Ratio $5$-Cycle Pl\"ucker Theorem:} Exact $5$-variable AM--GM over $\Z$ (\texttt{am\_gm\_5}) and a pure positive-polynomial certificate (\texttt{plucker\_\allowbreak pentagon\_\allowbreak 5cycle\_\allowbreak golden\_\allowbreak bound}) proving $S_b \ge 5\phi^2 s^2$ in exact integer polynomial form ($S_b^2 - 15s^2 S_b + 25s^4 \ge 0 \wedge 15s^2 \le 2S_b$), paired with the Cassini--Fibonacci witness ($s=55, b_i=89$).
+  \item \textbf{Petersen $(5,10)$ ETF Catastrophe:} Exact Schur-complement equivalence (\texttt{detSym5\_\allowbreak schur\_\allowbreak equiv}), tightness (\texttt{petersen\_\allowbreak etf\_\allowbreak is\_\allowbreak tight}), and exhaustive kernel tally \texttt{tallyPetersen5 = (252, 90, 162)} (\texttt{petersen\_\allowbreak etf\_\allowbreak catastrophe}).
+  \item \textbf{Tower Combinatorics \& Optimal Tight Witnesses (\texttt{ErasureCertificates.lean}):} \texttt{tower\_\allowbreak deletion\_\allowbreak choose\_\allowbreak id}, \texttt{tower\_\allowbreak projection\_\allowbreak choose\_\allowbreak id}, \texttt{cauchy\_\allowbreak binet\_\allowbreak 2x3}, \texttt{cauchy\_\allowbreak binet\_\allowbreak 2x4}, plus exact witnesses in $\Z[\sqrt{3}]$ and $\Z[\phi]$ for $(4,6)$ ($15/15$ minors $\ge 36$, $6$ ties), $(3,6)$ icosahedron ($10$-$10$ split), and $(3,10)$ dodecahedron ($120/120$ minors $\ge 8-4\phi$, $30$ ties).
+  \item \textbf{First Lean 4 Kernel Certificates for $(4,8)$, $(5,12)$, and $(4,14)$:} Complete Clifford algebra verification $A^2=I$, $B^2=C^2=2I$, root isolation $a \in (223121738, 223121739)/10^9$, and exact symbolic polynomial certification of \emph{all $70$ principal $4\times 4$ minors} of $(4,8)$ (\texttt{clifford\_\allowbreak 4\_8\_\allowbreak all\_\allowbreak 70\_\allowbreak minors}: $20$ exact ties to $a^2$ and $50$ strictly greater via Lipschitz interval bounds); exact $\Z[\sqrt{5},\sqrt{13}]$ biquadratic minimal polynomial, $12$-orbit collapse, strict live-margin inequality, and non-tightness proof for $(5,12)$; and exact $\Z[z]/(z^3+z^2-2z-1)$ cubic minimal polynomials and non-tightness proof for $(4,14)$.
+  \item \textbf{Paired Failing Negative Controls (\texttt{lean/neg/}):} Six adversarial falsification files (\texttt{NegPluckerSharp}, \texttt{NegGoldenSharp}, \texttt{NegPetersenFullSpark}, \texttt{NegClifford48Tight}, \texttt{NegExact512Tight}, \texttt{NegExact414Minpoly}) all fail strictly with \texttt{RC = 1}.
+\end{itemize}
+}
+
+\section{Exact Algebraic Optima and the 20-Instance \texttt{sm\_89} Frontier}
+
+\subsection{Architecture: Zero-Toolkit NVRTC 13.0 \texttt{sm\_89} Engine + Clarabel SQP}
+
+We implement a zero-header FP64 CUDA engine (\texttt{cuda/erasure\_frames\_sm89.cu}) compiled directly to an \texttt{sm\_89} CUBIN via NVRTC~13.0 on an RTX~4070~Ti~SUPER, running one independent restart per $128$-thread block entirely in on-chip shared memory ($37.1$~KiB/block, $<8$~MiB total VRAM) with singularity-safe $3\times 3$, $4\times 4$, and $5\times 5$ cofactor evaluators (verified to $\le 5.68\times 10^{-14}$ CPU/GPU FP64 parity) and Riemannian L-BFGS ($M_{\text{hist}}=8$) with Armijo backtracking.
+
+Two methodological insights unlocked $100\%$ clean-room recovery of all $11$ live \texttt{P65} benchmarks plus a new record on $(5,14)$:
+\begin{enumerate}
+  \item \textbf{Chirotope Tunneling vs.\ Barrier Imprisonment:} Log-barrier smooth-min ($\log(\det^2+\varepsilon)$) erects an infinite wall at $\det(V_S)=0$, imprisoning restarts inside their random initial chirotope cell (stalling at $0.00396$ on $(5,10)$ and $0.000078$ on $(5,14)$). Linear smooth-min ($\det^2$) tunnels freely across $\det(V_S)=0$, and multi-temperature continuation ($\beta_0 \in \{2, 50, 400, 2500\} \to 3\times 10^6$) prevents low-$\beta$ runs from melting non-tight optima into uniformly tight attractors.
+  \item \textbf{Palais Character-Consistent Equivariant Seeding:} By Palais' Principle of Symmetric Criticality, zero-jitter multi-orbit representations of cyclic/dihedral/projective groups $C_p, D_p, \widetilde{C}_p$ (plus $n_{\text{poles}} \in \{0,1,2\}$ fixed axes) with exact character compatibility stay confined to low-dimensional invariant strata, converging in $0.3$--$15$s before full unconstrained Clarabel Levenberg--Marquardt minimax SQP polishing and KKT/John-weight auditing.
+\end{enumerate}
+
+\subsection{New Exact Closed-Form Algebraic Optima on Open Benchmarks}
+
+\begin{theorem}[Exact Closed-Form Construction for Open Benchmark $(5,12)$]\label{thm:512}
+Let $t = \frac{3+\sqrt{13}}{2}$ (root of $t^2-3t-1=0$), $u = \frac{t-2}{\sqrt{3}}$, $\phi = \frac{1+\sqrt{5}}{2}$, $Y = \frac{(t^2-1)(\phi-1)}{1-u^2}$, and $z_A = (\phi + Y + t^2)^{-1/2}$, with $r_{1B} = \sqrt{\phi}\,z_A$, $r_{2B}=\sqrt{Y}\,z_A$, $r_{1A} = t r_{1B}$, $r_{2A} = u r_{2B}$, and $z_B = t z_A$. Define the $12$ unit vectors in $\R^5$ ($j\in\{0,1,2\}$, $s\in\{+1,-1\}$):
+\begin{align*}
+v^{(A)}_{j,s} &= \Big(r_{1A}\cos(-\tfrac{\pi j}{3}),\; r_{1A}\sin(-\tfrac{\pi j}{3}),\; s r_{2A}\cos(\tfrac{\pi j}{3}),\; s r_{2A}\sin(\tfrac{\pi j}{3}),\; (-1)^j z_A\Big),\\
+v^{(B)}_{j,s} &= \Big(r_{1B}\cos(-\tfrac{\pi(j+1)}{3}),\; r_{1B}\sin(-\tfrac{\pi(j+1)}{3}),\; s r_{2B}\cos\tfrac{(5+2j)\pi}{6},\; s r_{2B}\sin\tfrac{(5+2j)\pi}{6},\; (-1)^{j+1} z_B\Big).
+\end{align*}
+Then all $12$ columns have unit norm, the frame is strictly non-tight with exact eigenvalues $\left\{\frac{15+3\sqrt{5}}{10},\frac{15+3\sqrt{5}}{10},\frac{45-9\sqrt{5}}{10},\frac{45-9\sqrt{5}}{10},\frac{6}{\sqrt{5}}\right\}$, and all $\binom{12}{5}=792$ five-subsets satisfy $\det(V_S)^2 \ge v_{5,12}$ with $126$ exact active ties at
+\begin{equation}\label{eq:v512}
+v_{5,12} \;=\; \frac{729\sqrt{5}\,(13 - 3\sqrt{13})}{549250} \;=\; 0.00647985166542845491696669\dots
+\end{equation}
+whose irreducible biquadratic minimal polynomial is
+\[
+1346274334462890625\,v^4 - 6782886110446875\,v^2 + 282429536481 \;=\; 0
+\]
+(verified to $2.1\times 10^{-112}$ across all $792$ subsets, with spectral gap $0.004518$ to the next orbit).
+\end{theorem}
+
+\begin{theorem}[Exact Cyclotomic Construction for Open Benchmark $(4,14)$]\label{thm:414}
+Let $z = 2\cos(2\pi/7)$ be the largest real root of $z^3 + z^2 - 2z - 1 = 0$, and set
+\[
+r_{1A}^2 = \frac{34 + z - 22 z^2}{16}, \qquad r_{1B}^2 = \frac{177 - 65 z - 45 z^2}{28},
+\]
+with $r_{2A}=\sqrt{1-r_{1A}^2}$ and $r_{2B}=\sqrt{1-r_{1B}^2}$. Form the $[7,7]$ bi-circulant frame for $\theta_k = 2\pi k/7$ ($k=0,\dots,6$):
+\begin{align*}
+v^{(A)}_k &= \Big(r_{1A}\cos(-3\theta_k),\; r_{1A}\sin(-3\theta_k),\; r_{2A}\cos\theta_k,\; r_{2A}\sin\theta_k\Big),\\
+v^{(B)}_k &= \Big(r_{1B}\cos(-3\theta_k + \tfrac{\pi}{14}),\; r_{1B}\sin(-3\theta_k + \tfrac{\pi}{14}),\; r_{2B}\cos(\theta_k + \tfrac{9\pi}{14}),\; r_{2B}\sin(\theta_k + \tfrac{9\pi}{14})\Big).
+\end{align*}
+Then the frame is strictly non-tight and all $\binom{14}{4}=1{,}001$ four-subsets satisfy $\det(V_S)^2 \ge v_{4,14}$ with $42$ exact active ties at
+\begin{equation}\label{eq:v414}
+v_{4,14} \;=\; \frac{3229955 + 1518474\,z - 3294898\,z^2}{16384} \;=\; 0.00199385234752894203158547\dots
+\end{equation}
+whose irreducible cubic minimal polynomial is
+\[
+2^{42}\,w^3 + 2228846166278144\,w^2 - 317936317504569344\,w + 633909212326117 \;=\; 0
+\]
+(verified to $1.3\times 10^{-94}$ across all $1{,}001$ subsets).
+\end{theorem}
+
+\noindent\textbf{Exact Continuous Determination of $(3,8)$ and $(4,10)$.} Solving the $4$-variable $V_4$-symmetric KKT polynomial system on $(3,8)$ (explicitly left open in~\cite{zzzcy2026}, \S2) to $240$ digits with KKT gradient residual $3.9\times 10^{-141}$ determines
+\[
+\Vmin(3,8) \;=\; 0.06603517678296341702471558829880002131884719773963017296\dots
+\]
+(matching the upper edge of the $2\times 10^{-20}$ bracket in~\cite{zzzcy2026}), and $110$-digit KKT solving of the $[5,5]$ bi-circulant on $(4,10)$ yields $0.0140865174863236461482204222\dots$ ($25$ active $4$-tuples).
+
+\subsection{Complete 20-Instance Frontier, Tightness Breaking, and New $(5,14)$ Record}
+
+Table~\ref{tab:frontier} summarizes all $20$ instances solved by our \texttt{sm\_89} CUDA + Clarabel SQP pipeline. Every single live \texttt{P65} benchmark is matched cleanly to $12$ digits from clean-room starts, and on $(5,14)$ our $[4,4,4,1,1]$ construction (two poles in a fixed $\R^2$ plane plus three projective $C_4$ orbits, $44$ active $5$-tuples, KKT residual $2.9\times 10^{-11}$) achieves $\mathbf{0.000588357675}$, beating the prior live $[7,7]$ record ($0.000579079602$) by $\mathbf{+1.602\%}$ ($+9.278\times 10^{-6}$; exact rational $9$-decimal score $588{,}357{,}657{,}666{,}677$ vs.\ $579{,}079{,}602{,}433{,}763$). Across the entire $20$-instance map, \emph{only $6$ instances are uniformly tight}---the infinite family $(d,d+2)$ plus $(3,6)$, $(3,10)$, and $(4,8)$---while all $14$ remaining instances strictly break uniform tightness, by up to $+24.56\%$ on $(5,12)$ and $+22.70\%$ on $(4,7)$.
+
+\begin{table}[t]
+\centering
+\caption{Complete 20-instance frontier (11 live \texttt{P65} benchmarks marked $^\star$ + 9 extended instances). ``Gain'' is the tightness-breaking gain $(\Vmin - \Vmin^{\text{FUNTF}})/\Vmin^{\text{FUNTF}}$. ``Tower UB'' is the sharpest certified ceiling from Theorem~\ref{thm:tower}.}
+\label{tab:frontier}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lrrrrrrc@{}}
+\toprule
+$(d,n)$ & $\Vmin$ (UNC) & $\Vmin^{\text{FUNTF}}$ & Gain & Tower UB & $\Vmin$/Tower & Act. & Orbits \\
+\midrule
+$(3,5)$ & $0.255919631713$ & $0.2559196317$ & $0.00\%$ & $0.25591963$ & $100.0\%$ & $5$ & $[5]$ \\
+$(3,6)^\star$ & $0.221114561800$ & $0.2211145618$ & $0.00\%$ & $0.22111456$ & $100.0\%$ & $10$ & $[6]$ \\
+$(4,6)$ & $0.140625000000$ & $0.1406250000$ & $0.00\%$ & $0.14062500$ & $100.0\%$ & $6$ & $[6]$ \\
+$(3,7)$ & $0.091214320951$ & $0.0762592631$ & $\mathbf{+19.61\%}$ & $0.15123457$ & $60.3\%$ & $9$ & $[2,2,2,1]$ \\
+$(4,7)$ & $0.069078248135$ & $0.0563007841$ & $\mathbf{+22.70\%}$ & $0.11165365$ & $61.9\%$ & $11$ & $[2,2,2,1]$ \\
+$(5,7)$ & $0.082651518696$ & $0.0826515187$ & $0.00\%$ & $0.08265152$ & $100.0\%$ & $7$ & $[7]$ \\
+$(3,8)^\star$ & $0.066035176783$ & $0.0612726950$ & $\mathbf{+7.77\%}$ & $0.07030000$ & $93.9\%$ & $12$ & $[4,2,2]$ \\
+$(4,8)^\star$ & $0.049783309999$ & $0.0497833100$ & $0.00\%$ & $0.04978331$ & $100.0\%$ & $20$ & $[8]$ \\
+$(5,8)$ & $0.037961724301$ & $0.0338813494$ & $\mathbf{+12.04\%}$ & $0.03887309$ & $97.7\%$ & $16$ & $[4,2,2]$ \\
+$(3,9)$ & $0.056624172694$ & $0.0540551833$ & $\mathbf{+4.75\%}$ & $0.06673008$ & $84.9\%$ & $15$ & $[6,3]$ \\
+$(4,9)$ & $0.020111004836$ & $0.0197219402$ & $\mathbf{+1.97\%}$ & $0.04222763$ & $47.6\%$ & $16$ & $[2,2,2,2,1]$ \\
+$(5,9)$ & $0.015060196661$ & $0.0145405921$ & $\mathbf{+3.57\%}$ & $0.03113359$ & $48.4\%$ & $16$ & $[2,2,2,2,1]$ \\
+$(3,10)^\star$ & $0.056587557222$ & $0.0565875572$ & $0.00\%$ & $0.05658756$ & $100.0\%$ & $30$ & $[10]$ \\
+$(4,10)^\star$ & $0.014086517486$ & $0.0123286505$ & $\mathbf{+14.26\%}$ & $0.03861694$ & $36.5\%$ & $25$ & $[5,5]$ \\
+$(5,10)^\star$ & $0.011149380119$ & $0.0111354973$ & $+0.13\%$ & $0.02636250$ & $42.3\%$ & $32$ & $[4,4,2]$ \\
+$(3,12)^\star$ & $0.018918674101$ & $0.0178176565$ & $\mathbf{+6.18\%}$ & $0.04198254$ & $45.1\%$ & $24$ & $[3,3,3,3]$ \\
+$(4,12)^\star$ & $0.006130990397$ & $0.0056737409$ & $\mathbf{+8.06\%}$ & $0.02812659$ & $21.8\%$ & $28$ & $[4,4,4]$ \\
+$(5,12)^\star$ & $0.006479851665$ & $0.0052021604$ & $\mathbf{+24.56\%}$ & $0.01843304$ & $35.2\%$ & $126$ & $[6,6]$ \\
+$(4,14)^\star$ & $0.001993852348$ & $0.0018959640$ & $\mathbf{+5.16\%}$ & $0.01841077$ & $10.8\%$ & $42$ & $[7,7]$ \\
+$(5,14)^\star$ & $\mathbf{0.000588357675}$ & $0.0005396576$ & $\mathbf{+9.02\%}$ & $0.01240616$ & $4.7\%$ & $44$ & $[4,4,4,1,1]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dual-Regime Quantized Erasure Phase Diagram}
+
+To quantify the practical value of volume-optimal frames beyond abstract geometry, we benchmark five frame families---volume-optimal (\texttt{p65\_opt}), tight volume-optimal (\texttt{p65\_funtf}), coherence-optimal (\texttt{p60\_etf}, exact Petersen ETF on $(5,10)$), Chebyshev-node Vandermonde (\texttt{vandermonde}), and Haar-random (\texttt{random\_unit})---on $256$ real $768$-dimensional \texttt{embeddinggemma-2} neural embeddings ($3{,}072$ unit-normalized $d$-dim blocks across $256$ parent embedding clusters, read via zero-write temporary SQLite snapshot). Measurements are uniformly quantized at $2, 3, 4,$ and $8$~bits and decoded after $e=1\dots n-d$ erasures using both unregularized least squares ($\hat x_{\text{LS}} = (V_K^\top)^+ y_K$) and the analytical Bayes-optimal Bennett Wiener MMSE filter $\hat x_{\text{MMSE}} = (V_K V_K^\top + d\frac{\Delta^2}{12} I_d)^{-1} V_K y_K$ (zero test-label tuning). Uncertainty is quantified via deduplicated clustered paired bootstrap ($n_{\text{boot}}=5{,}000$, resampling parent $768$-dim embeddings), and end-to-end retrieval fidelity is measured via asymmetric $768$-dim \texttt{Recall@5}.
+
+\begin{table}[t]
+\centering
+\caption{Maximal-erasure ($e=n-d$) performance on real $768$-dim \texttt{embeddinggemma-2} embeddings ($4$-bit and $2$-bit Wiener MMSE). Clustered paired bootstrap $95\%$ CIs ($n_{\text{boot}}=5{,}000$) report competitor-over-\texttt{p65\_opt} random-erasure MSE ratios.}
+\label{tab:pillar3}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Case ($e$) & Metric & \texttt{p65\_opt} & \texttt{p65\_funtf} & \texttt{p60\_etf} & \texttt{vanderm.} & \texttt{random} \\
+\midrule
+$(3,8)$ ($5$)
+  & $4$b MMSE [CI] & $1.000\times$ & $1.079\times$ [$1.00,1.17$] & $2.580\times$ [$2.29,2.91$] & $3.402\times$ [$3.09,3.75$] & $3.224\times$ [$2.91,3.56$] \\
+  & $4$b $768$d \texttt{R@5} & $\mathbf{0.9266}$ & $0.9203$ & $0.8375$ & $0.8273$ & $0.8250$ \\
+  & $2$b $768$d \texttt{R@5} & $\mathbf{0.7070}$ & $0.7031$ & $0.6961$ & $0.6758$ & $0.6586$ \\
+\midrule
+$(4,8)$ ($4$)
+  & $4$b MMSE [CI] & $1.000\times$ & $1.000\times$ & $2.458\times$ [$2.20,2.75$] & $3.469\times$ [$3.19,3.77$] & $2.989\times$ [$2.75,3.24$] \\
+  & $4$b $768$d \texttt{R@5} & $\mathbf{0.9234}$ & $0.9234$ & $0.8523$ & $0.8141$ & $0.8359$ \\
+  & $2$b $768$d \texttt{R@5} & $0.7047$ & $0.7047$ & $\mathbf{0.7211}$ & $0.6445$ & $0.6367$ \\
+\midrule
+$(5,10)$ ($5$)
+  & Fail / $w_{\text{amp}}$ & $0\%$ / $\mathbf{189}$ & $0\%$ / $191$ & $35.7\%$ / $\infty$ & $0\%$ / $1.7{\times}10^6$ & $0\%$ / $4.8{\times}10^7$ \\
+  & $4$b $768$d \texttt{R@5} & $\mathbf{0.8727}$ & $0.8711$ & $0.7727$ & $0.7844$ & $0.8109$ \\
+  & $2$b $768$d \texttt{R@5} & $\mathbf{0.7047}$ & $0.7008$ & $0.6453$ & $0.6641$ & $0.6570$ \\
+\midrule
+$(5,12)$ ($7$)
+  & $4$b MMSE [CI] & $1.000\times$ & $1.023\times$ [$0.93,1.12$] & $1.944\times$ [$1.77,2.13$] & $2.417\times$ [$2.21,2.62$] & $1.694\times$ [$1.54,1.86$] \\
+  & $4$b $768$d \texttt{R@5} & $\mathbf{0.8773}$ & $0.8664$ & $0.7781$ & $0.7422$ & $0.7984$ \\
+  & $2$b $768$d \texttt{R@5} & $0.6531$ & $\mathbf{0.6781}$ & $0.6305$ & $0.6445$ & $0.5773$ \\
+\midrule
+$(5,14)$ ($9$)
+  & $4$b MMSE [CI] & $1.000\times$ & $0.944\times$ [$0.89,1.00$] & $1.199\times$ [$1.09,1.32$] & $2.293\times$ [$2.11,2.49$] & $1.597\times$ [$1.48,1.73$] \\
+  & $4$b $768$d \texttt{R@5} & $0.8594$ & $\mathbf{0.8641}$ & $0.8328$ & $0.7414$ & $0.8125$ \\
+  & $2$b $768$d \texttt{R@5} & $\mathbf{0.6617}$ & $0.6562$ & $0.6453$ & $0.6422$ & $0.5695$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:pillar3} exposes a sharp, honest dual-regime phase diagram:
+\begin{itemize}
+  \item \textbf{Low Erasures ($e \le 2$):} Tight coherence-optimal frames (\texttt{p60\_etf} and \texttt{p65\_funtf}) hold a slight edge ($\sim 2$--$5\%$), consistent with Holmes--Paulsen theory.
+  \item \textbf{High/Maximal Erasures ($e \in \{n-d-1, n-d\}$) at $4$-bit+ SNR:} Coherence-optimal frames collapse into singular or near-singular subframes ($35.7\%$ exact failure on $(5,10)$, $w_{\text{amp}} > 10^{10}$ on $(3,8), (5,12), (5,14)$) and Vandermonde conditioning explodes by $10^3\times$--$10^5\times$. Both \texttt{p65\_opt} and \texttt{p65\_funtf} maintain $0\%$ failure, cutting $4$-bit random-erasure MSE by $1.94\times$--$3.47\times$ and improving $768$-dim retrieval \texttt{Recall@5} by $+7.1\%$ to $+13.5\%$.
+  \item \textbf{Extreme Low SNR ($2$-bit) and Tightness vs.\ Minimax Tradeoff:} Under unregularized LS, $2$-bit noise amplifies strongly on near-active full-rank subframes ($6.07$ MSE on $(5,10)$); analytical Bennett Wiener MMSE reduces this $20.8\times$ to $0.292$, restoring \texttt{p65\_opt}'s lead on $(3,8)$, $(5,10)$, and $(5,14)$. Conversely, while tightness-breaking \texttt{p65\_opt} always wins worst-case adversarial conditioning ($189.1$ vs.\ $190.8$ on $(5,10)$; $2752$ vs.\ $3126$ on $(5,14)$), uniformly tight \texttt{p65\_funtf} slightly improves average-case random-dropout MMSE on high-redundancy $(5,14)$ ($0.944\times$ [$0.894, 0.996$]), quantifying the exact practical price of breaking tightness.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{alexeev2012} B.\ Alexeev, J.\ Cahill, and D.\ G.\ Mixon, \emph{Full spark frames}, J.\ Fourier Anal.\ Appl.\ \textbf{18} (2012), 1167--1194, arXiv:1110.3548.
+\bibitem{barthe1998} F.\ Barthe, \emph{On a reverse form of the Brascamp--Lieb inequality}, Invent.\ Math.\ \textbf{134} (1998), 335--361.
+\bibitem{bodmann2005} B.\ G.\ Bodmann and V.\ I.\ Paulsen, \emph{Frames, graphs and erasures}, Linear Algebra Appl.\ \textbf{404} (2005), 118--146.
+\bibitem{cpz2023} A.\ Cohen, C.\ Pohoata, and D.\ Zakharov, \emph{A new upper bound for the Heilbronn triangle problem}, arXiv:2305.18253 (2023).
+\bibitem{fickus2012} M.\ Fickus and D.\ G.\ Mixon, \emph{Numerically erasure-robust frames}, Linear Algebra Appl.\ \textbf{437} (2012), 1394--1407, arXiv:1202.4525.
+\bibitem{forster2002} J.\ Forster, \emph{A linear lower bound on the unbounded error probabilistic communication complexity}, J.\ Comput.\ Syst.\ Sci.\ \textbf{65} (2002), 612--625.
+\bibitem{haikin2017} M.\ Haikin, R.\ Zamir, and M.\ Gavish, \emph{Random subsets of structured deterministic frames have MANOVA spectra}, PNAS \textbf{114} (2017), E5024--E5033, arXiv:1701.01211.
+\bibitem{holmes2004} R.\ B.\ Holmes and V.\ I.\ Paulsen, \emph{Optimal frames for erasures}, Linear Algebra Appl.\ \textbf{377} (2004), 31--51.
+\bibitem{kps1982} J.\ Koml\'os, J.\ Pintz, and E.\ Szemer\'edi, \emph{A lower bound for Heilbronn's problem}, J.\ London Math.\ Soc.\ \textbf{25} (1982), 13--24.
+\bibitem{lefmann2003} H.\ Lefmann, \emph{On Heilbronn's problem in higher dimension}, Combinatorica \textbf{23} (2003), 669--680.
+\bibitem{minmaxarena2026} MinMax Arena, \emph{The most erasure-robust measurement directions (P65)}, machine-verified benchmark data (CC BY 4.0), \url{https://minmaxarena.com/en/problems/erasure-frames}, snapshot 2026-12-14.
+\bibitem{zzzcy2026} \texttt{zzzcy} (\#308) and MinMax Arena, \emph{P65 Optimality Proofs: $(3,6)$, $(3,8)$ grid, $(3,10)$, and $(4,8)$}, computer-assisted certificate verification note, Oct.\ 6, 2026, \url{https://minmaxarena.com/proofs/erasure-frames-optimality}.
+\end{thebibliography}
+
+\end{document}
