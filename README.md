@@ -1,10 +1,14 @@
 # Erasure-Robust Measurement Frames (`erasure-frames-frontier`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25201451.svg)](https://doi.org/10.5281/zenodo.25201451)
+[![CI](https://github.com/inSeas0n/erasure-frames-frontier/actions/workflows/ci.yml/badge.svg)](https://github.com/inSeas0n/erasure-frames-frontier/actions/workflows/ci.yml)
+
 Analytic ceilings, Init-only Lean 4.36.0 kernel certificates, exact closed-form algebraic constructions, a zero-toolkit `sm_89` CUDA + Clarabel SQP frontier engine, and a dual-regime quantized erasure phase diagram for the maximin frame-volume problem (MinMax Arena `P65`):
 
 $$V_{\min}(d, n) = \max_{v_1, \dots, v_n \in S^{d-1}} \min_{|S|=d} \det(V_S^\top V_S).$$
 
 - **Author:** Jordan D. Endres (Independent Researcher, `jdendres93@gmail.com`, ORCID [0009-0007-1081-324X](https://orcid.org/0009-0007-1081-324X), [jordanendres.com](https://jordanendres.com))
+- **Archival DOIs:** Version `v1.0.0` [10.5281/zenodo.25201451](https://doi.org/10.5281/zenodo.25201451) | Concept (all versions) [10.5281/zenodo.25201450](https://doi.org/10.5281/zenodo.25201450)
 - **AI Disclosure:** Computational tooling, symbolic derivations, Lean 4 formalization, and manuscript drafting were assisted by Gemini 4 Neon xHigh; all mathematical proofs, Lean 4 kernel verdicts, and empirical benchmarks were independently verified by the author.
 - **Prior Art Attribution:** We transparently build on and credit `zzzcy` (#308, Oct 6, 2026) for the four finite-instance computer-assisted proofs on `(3,6)`, `(3,8)` 9-decimal grid, `(3,10)`, and `(4,8)`, and Joost de Winter for the seven live open MinMax Arena `P65` benchmark records (snapshot `2026-12-14`).
 
