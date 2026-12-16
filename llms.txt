@@ -1,0 +1,29 @@
+# erasure-frames-frontier (v1.0.0) — Machine Discovery Card (llms.txt)
+# Author: Jordan D. Endres (ORCID: https://orcid.org/0009-0007-1081-324X) | Hub: https://github.com/inSeas0n
+# Repo: https://github.com/inSeas0n/erasure-frames-frontier | Showcase: https://jordanendres.com/records#erasure-frames
+# Version DOI: https://doi.org/10.5281/zenodo.25201451 | Concept DOI: https://doi.org/10.5281/zenodo.25201450
+# Pillar: Pillar I (Discrete Geometry & Algebraic Frontiers) | Licenses: MIT, CC0-1.0, CC-BY-4.0
+# Epistemic Tiers: LEAN_KERNEL, EXACT_ALGEBRAIC, EMPIRICAL_BENCH
+# Affiliation Disclaimer: Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC or Google DeepMind.
+
+## Summary
+- Pitch: Erasure-robust measurement frames (P65): exact (d,d+2), (5,12)/(4,14) & +1.60% (5,14) record
+- Verified Headline: +1.60% live P65 (5,14) · 29 Lean proofs
+- External Status: Live P65 (5,14) world record (+1.602%) · 29 Lean + 6 Neg · Exact (5,12) & (4,14) · 14/20 tightness-breaking map
+
+## Commands
+- Primary Verify: `uv run --no-sync pytest -v tests/test_erasure_frames.py`
+- Lean Kernel Check (leanprover/lean4:v4.36.0): `cd lean && lake build`
+
+## Key Paths
+- `src/erasure_frames/core.py`
+- `lean/ErasureFrames.lean`
+- `lean/ErasureCertificates.lean`
+- `tests/test_erasure_frames.py`
+- `paper/erasure_frames_frontier.tex`
+- Preprint PDF (10 pp): https://jordanendres.com/papers/erasure-frames-frontier.pdf
+
+## Constellation Links
+- Fleet Router: https://raw.githubusercontent.com/inSeas0n/inSeas0n/main/llms.txt
+- Fleet Graph JSON: https://raw.githubusercontent.com/inSeas0n/inSeas0n/main/catalog.json
+- Related Repos: https://github.com/inSeas0n/grassmannian-records, https://github.com/inSeas0n/complex-projective-frontier, https://github.com/inSeas0n/probe-codebook-frontier

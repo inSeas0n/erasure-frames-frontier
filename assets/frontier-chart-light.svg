@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 896" width="900" height="896" role="img" aria-labelledby="eframes-frontier-light-t eframes-frontier-light-d">
+  <title id="eframes-frontier-light-t">Erasure-Robust Measurement Frames P65 Frontier and Quantized Phase Diagram</title>
+  <desc id="eframes-frontier-light-d">Shows P65 tightness-breaking margins across 14/20 instances, exact (5,12) and (4,14) formulas, +1.602% (5,14) live world record, and 768-dim quantized erasure MMSE/Recall@5 gains.</desc>
+  <defs>
+    <linearGradient id="eframes-frontier-light-crown" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3085FF"/>
+      <stop offset="20%" stop-color="#81A2FD"/>
+      <stop offset="44%" stop-color="#FE53A0"/>
+      <stop offset="58%" stop-color="#FC413F"/>
+      <stop offset="76%" stop-color="#FDC701"/>
+      <stop offset="90%" stop-color="#01AD57"/>
+      <stop offset="100%" stop-color="#3CC5E9"/>
+    </linearGradient>
+    <clipPath id="eframes-frontier-light-card-clip">
+      <rect x="8" y="8" width="884" height="880" rx="20"/>
+    </clipPath>
+    <radialGradient id="eframes-frontier-light-glow" cx="50%" cy="0%" r="72%">
+      <stop offset="0%" stop-color="#01AD57" stop-opacity="0.11"/>
+      <stop offset="65%" stop-color="#01AD57" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#01AD57" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="884" height="880" rx="20" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="1.2"/>
+  <g clip-path="url(#eframes-frontier-light-card-clip)">
+    <rect x="8" y="8" width="884" height="880" fill="url(#eframes-frontier-light-glow)"/>
+    <rect x="8" y="8" width="884" height="4" fill="url(#eframes-frontier-light-crown)"/>
+  </g>
+  <g transform="translate(40.0,40.0)">
+    <path d="M 0 -7.5 A 7.5 7.5 0 0 1 7.5 0" fill="none" stroke="#4285F4" stroke-width="3.1"/>
+    <path d="M 7.5 0 A 7.5 7.5 0 0 1 0 7.5" fill="none" stroke="#EA4335" stroke-width="3.1"/>
+    <path d="M 0 7.5 A 7.5 7.5 0 0 1 -7.5 0" fill="none" stroke="#FBBC04" stroke-width="3.1"/>
+    <path d="M -7.5 0 A 7.5 7.5 0 0 1 0 -7.5" fill="none" stroke="#34A853" stroke-width="3.1"/>
+    <circle cx="0" cy="0" r="3.5" fill="#FFFFFF"/>
+  </g>
+  <text x="58" y="45" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="0.8" fill="#0A7740">ERASURE-ROBUST MEASUREMENT FRAMES (P65) · v1.0.0</text>
+  <text x="32" y="80" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="25.5" font-weight="800" letter-spacing="-0.4" fill="#181A1D">Tightness Breaking, Closed-Form Optima &amp; 4-Bit MMSE</text>
+  <rect x="28" y="102" width="844" height="332" rx="16" fill="#F3F5F8" stroke="#9CE3C8" stroke-width="1.2"/>
+  <text x="46" y="134" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="800" fill="#0A7740">P65 Algebraic Frontier &amp; Universal Tightness-Breaking Map (14 / 20 Instances)</text>
+  <text x="46" y="161" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#4A5260">Frame Instance (d, n)</text>
+  <text x="384" y="161" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#4A5260">Structure</text>
+  <text x="404" y="161" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#4A5260">Relative Margin / Coverage</text>
+  <text x="854" y="161" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#4A5260">Verified Outcome</text>
+  <line x1="46" y1="171" x2="854" y2="171" stroke="#DCE2EC" stroke-width="1"/>
+  <text x="46" y="201.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#181A1D">(5, 12) Exact Biquadratic</text>
+  <text x="384" y="201.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.2" font-weight="600" fill="#47505E">Non-tight Q(√5)</text>
+  <rect x="404.0" y="185" width="250.0" height="21" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="404.0" y="185" width="236.2" height="21" rx="6" fill="#01AD57" stroke="#9CE3C8" stroke-width="0.8" opacity="0.95"/>
+  <text x="854" y="201.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#0A7740">+24.56% vs FUNTF</text>
+  <text x="46" y="241.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#181A1D">(4, 7)  Tightness Breaking</text>
+  <text x="384" y="241.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.2" font-weight="600" fill="#47505E">KKT non-tight</text>
+  <rect x="404.0" y="225" width="250.0" height="21" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="404.0" y="225" width="218.3" height="21" rx="6" fill="#01AD57" stroke="#9CE3C8" stroke-width="0.8" opacity="0.95"/>
+  <text x="854" y="241.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#0A7740">+22.70% vs FUNTF</text>
+  <text x="46" y="281.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#181A1D">(5, 14) Live Open Record</text>
+  <text x="384" y="281.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.2" font-weight="600" fill="#47505E">[4,4,4,1,1] C4+2</text>
+  <rect x="404.0" y="265" width="250.0" height="21" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="404.0" y="265" width="154.0" height="21" rx="6" fill="#E5A000" stroke="#FCDFA0" stroke-width="0.8" opacity="0.95"/>
+  <text x="854" y="281.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#945200">+1.602% Live Beat</text>
+  <text x="46" y="321.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#181A1D">(4, 14) Exact Cyclotomic</text>
+  <text x="384" y="321.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.2" font-weight="600" fill="#47505E">2cos(2π/7) cubic</text>
+  <rect x="404.0" y="305" width="250.0" height="21" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="404.0" y="305" width="136.5" height="21" rx="6" fill="#3085FF" stroke="#B8D4FF" stroke-width="0.8" opacity="0.95"/>
+  <text x="854" y="321.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#1557C9">42 exact 4-tuples</text>
+  <text x="46" y="361.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#181A1D">(4, 8)  Clifford FUNTF</text>
+  <text x="384" y="361.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.2" font-weight="600" fill="#47505E">All 70 4×4 minors</text>
+  <rect x="404.0" y="345" width="250.0" height="21" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="404.0" y="345" width="173.1" height="21" rx="6" fill="#7472FE" stroke="#C7C6FF" stroke-width="0.8" opacity="0.95"/>
+  <text x="854" y="361.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#4D48D6">Lean 4 Certified</text>
+  <text x="46" y="401.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#181A1D">(5, 10) Petersen ETF Trap</text>
+  <text x="384" y="401.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.2" font-weight="600" fill="#47505E">90/252 zero 5-min</text>
+  <rect x="404.0" y="385" width="250.0" height="21" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="404.0" y="385" width="86.5" height="21" rx="6" fill="#FC413F" stroke="#FFBCCB" stroke-width="0.8" opacity="0.95"/>
+  <text x="854" y="401.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#C21F36">35.7% Catastrophe</text>
+  <rect x="28" y="452" width="844" height="298" rx="16" fill="#F3F5F8" stroke="#B8D4FF" stroke-width="1.2"/>
+  <text x="46" y="484" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="800" fill="#1557C9">Pillar III Quantized Erasure Phase Diagram (768-d Embeddings · 3,072 Blocks)</text>
+  <text x="854" y="484" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#4A5260">p65_opt vs. ETF / LS</text>
+  <line x1="46" y1="496" x2="854" y2="496" stroke="#DCE2EC" stroke-width="1"/>
+  <text x="46" y="532.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#181A1D">(5, 10) Recall@5 (4-bit MMSE)</text>
+  <rect x="356.0" y="516" width="310.0" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="356.0" y="527.0" width="239.5" height="11" rx="4" fill="#B5C0D0" opacity="0.88"/>
+  <rect x="356.0" y="516" width="270.5" height="11" rx="4" fill="#01AD57" opacity="0.96"/>
+  <text x="854" y="532.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#0A7740">87.3% vs 77.3% ETF</text>
+  <text x="46" y="576.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#181A1D">(5, 10) Failure-Free Recovery</text>
+  <rect x="356.0" y="560" width="310.0" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="356.0" y="571.0" width="199.3" height="11" rx="4" fill="#B5C0D0" opacity="0.88"/>
+  <rect x="356.0" y="560" width="310.0" height="11" rx="4" fill="#01AD57" opacity="0.96"/>
+  <text x="854" y="576.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#0A7740">100% vs 64.3% ETF</text>
+  <text x="46" y="620.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#181A1D">4-Bit Random-Erasure MSE Gain</text>
+  <rect x="356.0" y="604" width="310.0" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="356.0" y="615.0" width="99.2" height="11" rx="4" fill="#B5C0D0" opacity="0.88"/>
+  <rect x="356.0" y="604" width="272.8" height="11" rx="4" fill="#3085FF" opacity="0.96"/>
+  <text x="854" y="620.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#1557C9">1.94×–3.47× lower</text>
+  <text x="46" y="664.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#181A1D">2-Bit Wiener MMSE vs LS Blowup</text>
+  <rect x="356.0" y="648" width="310.0" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="356.0" y="659.0" width="37.2" height="11" rx="4" fill="#B5C0D0" opacity="0.88"/>
+  <rect x="356.0" y="648" width="294.5" height="11" rx="4" fill="#7472FE" opacity="0.96"/>
+  <text x="854" y="664.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#4D48D6">20.8× MSE cut (5,10)</text>
+  <text x="46" y="708.0" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.2" font-weight="700" fill="#181A1D">(d, d+2) Tower vs Cauchy–Binet</text>
+  <rect x="356.0" y="692" width="310.0" height="22" rx="6" fill="#FFFFFF" stroke="#E3E7EE" stroke-width="0.9"/>
+  <rect x="356.0" y="703.0" width="68.2" height="11" rx="4" fill="#B5C0D0" opacity="0.88"/>
+  <rect x="356.0" y="692" width="282.1" height="11" rx="4" fill="#E5A000" opacity="0.96"/>
+  <text x="854" y="708.0" text-anchor="end" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="800" fill="#945200">Up to 8.14× sharper</text>
+  <g transform="translate(28.0,768)">
+    <rect x="0" y="0" width="270" height="102" rx="14" fill="#F3F5F8" stroke="#C7C6FF" stroke-width="1.2"/>
+    <rect x="16" y="10" width="44" height="4" rx="2" fill="#7472FE"/>
+    <text x="16" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800" fill="#4D48D6">29 Lean + 6 Neg</text>
+    <text x="16" y="65" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#181A1D">Init-only · 0 sorryAx</text>
+    <text x="16" y="87" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#3B4048">70 (4,8) minors + exact certs</text>
+  </g>
+  <g transform="translate(315.0,768)">
+    <rect x="0" y="0" width="270" height="102" rx="14" fill="#F3F5F8" stroke="#9CE3C8" stroke-width="1.2"/>
+    <rect x="16" y="10" width="44" height="4" rx="2" fill="#01AD57"/>
+    <text x="16" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800" fill="#0A7740">(d, d+2) Solved</text>
+    <text x="16" y="65" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#181A1D">Universal Grassmann Tower</text>
+    <text x="16" y="87" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#3B4048">Zero-enum (3,6) ETF proof</text>
+  </g>
+  <g transform="translate(602.0,768)">
+    <rect x="0" y="0" width="270" height="102" rx="14" fill="#F3F5F8" stroke="#B8D4FF" stroke-width="1.2"/>
+    <rect x="16" y="10" width="44" height="4" rx="2" fill="#3085FF"/>
+    <text x="16" y="40" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="19.5" font-weight="800" fill="#1557C9">240-Digit (3,8)</text>
+    <text x="16" y="65" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#181A1D">KKT residual 3.9e-141</text>
+    <text x="16" y="87" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#3B4048">Heilbronn Ω((log n)<tspan baseline-shift="super" font-size="72%">2</tspan>/n<tspan baseline-shift="super" font-size="72%">2d-2</tspan>)</text>
+  </g>
+</svg>
