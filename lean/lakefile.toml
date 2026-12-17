@@ -1,9 +1,15 @@
 name = "erasure_frames"
 version = "1.0.0"
-defaultTargets = ["ErasureFrames", "ErasureCertificates"]
+defaultTargets = ["ErasureFrames", "ErasureCertificates", "ErasureFramesUmbrella", "Challenge"]
 
 [[lean_lib]]
 name = "ErasureFrames"
 
 [[lean_lib]]
 name = "ErasureCertificates"
+
+[[lean_lib]]
+name = "ErasureFramesUmbrella"
+
+[[lean_lib]]
+name = "Challenge"

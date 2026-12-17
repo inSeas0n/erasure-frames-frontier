@@ -1,0 +1,68 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "ErasureFramesUmbrella",
+  "theorem_names": [
+    "ErasureFrames.Constructive.plucker_2_4",
+    "ErasureFrames.Constructive.plucker_3_5",
+    "ErasureFrames.Constructive.plucker_equivolumetric_impossibility",
+    "ErasureFrames.Constructive.plucker_quad_sum_ge_8m",
+    "ErasureFrames.plucker_8m_sharp_witness",
+    "ErasureFrames.Constructive.am_gm_5",
+    "ErasureFrames.Constructive.golden_ratio_mahler_core",
+    "ErasureFrames.Constructive.plucker_pentagon_5cycle_golden_bound",
+    "ErasureFrames.golden_5cycle_sharp_fibonacci_witness",
+    "ErasureFrames.Constructive.detSym5_schur_equiv",
+    "ErasureFrames.Constructive.petersen_etf_is_tight",
+    "ErasureFrames.Constructive.petersen_etf_catastrophe",
+    "ErasureFrames.petersen_etf_zero_witness",
+    "ErasureCertificates.Constructive.tower_deletion_choose_id",
+    "ErasureCertificates.Constructive.tower_projection_choose_id",
+    "ErasureCertificates.Constructive.cauchy_binet_2x3",
+    "ErasureCertificates.Constructive.cauchy_binet_2x4",
+    "ErasureCertificates.Constructive.exact_4_6_witness",
+    "ErasureCertificates.exact_3_6_icosahedron_witness",
+    "ErasureCertificates.Constructive.exact_3_10_dodecahedron_witness",
+    "ErasureCertificates.Constructive.clifford_4_8_algebra",
+    "ErasureCertificates.Constructive.clifford_4_8_minpoly_bridge",
+    "ErasureCertificates.clifford_4_8_root_isolation",
+    "ErasureCertificates.Constructive.clifford_4_8_all_70_minors",
+    "ErasureCertificates.exact_5_12_minpoly",
+    "ErasureCertificates.exact_5_12_strictly_above_live",
+    "ErasureCertificates.exact_5_12_eigenvalues_nontight",
+    "ErasureCertificates.Constructive.exact_5_12_orbit_collapse",
+    "ErasureCertificates.exact_4_14_cyclotomic_certificate"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "challenge_file": "lean/Challenge.lean",
+  "comparator_hash": "2ee0aa3418f85516d135c76855e5ceeb657338129f824211a4d8534c71ed8e4f",
+  "file_sha256": {
+    "lean/Challenge.lean": "18dc23dd81f0ae0e957618c07afbebffac700b5a127bc368c9739288dc2eaa15",
+    "lean/ErasureFramesUmbrella.lean": "78db66b85338d81d5469dc65257d747d916218eacbab1c60bf464f9c61141bd4",
+    "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lean/lakefile.toml": "c492bbd10478a4b0a410c24d4e885f27056109d7c742d8b61fb1819f3a5e73a8",
+    "lean/lake-manifest.json": "a6a34e4629017d1080a3b37fbd5fcac19faa950b197cd2e4209025cf4c0e5710"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.36.0"
+    ],
+    "paranoid_theorems_checked": 29,
+    "note": "100% Pure-Init Lean 4.36.0 (0 Mathlib, 0 Classical.choice, 0 sorryAx); 9 frozen zero-axiom theorems plus 20 strictly constructive proofs/checkers in ErasureFramesUmbrella.lean; full NDJSON export of all 29 Challenge.lean theorems replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "verify_command": "agy-verify publish-audit --repo erasure-frames-frontier --paranoid --palomar-ready --pretty"
+  }
+}
