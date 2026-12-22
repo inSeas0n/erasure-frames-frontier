@@ -1,7 +1,7 @@
 # erasure-frames-frontier (v1.1.0) — Machine Discovery Card (llms.txt)
 # Author: Jordan D. Endres (ORCID: https://orcid.org/0009-0007-1081-324X) | Hub: https://github.com/inSeas0n
 # Repo: https://github.com/inSeas0n/erasure-frames-frontier | Showcase: https://jordanendres.com/records#erasure-frames
-# Concept DOI: https://doi.org/10.5281/zenodo.25201450 | v1.0.0 DOI: https://doi.org/10.5281/zenodo.25201451
+# Version DOI: https://doi.org/10.5281/zenodo.25509356 | Concept DOI: https://doi.org/10.5281/zenodo.25201450
 # Pillar: Pillar I (Discrete Geometry & Algebraic Frontiers) | Licenses: MIT, CC0-1.0, CC-BY-4.0
 # Epistemic Tiers: LEAN_KERNEL, EXACT_ALGEBRAIC, EMPIRICAL_BENCH
 # Affiliation Disclaimer: Independent research by Jordan D. Endres; not affiliated with or endorsed by Google LLC or Google DeepMind.

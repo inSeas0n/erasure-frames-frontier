@@ -40,7 +40,7 @@ sources:
   - title: "Erasure-Robust Measurement Frames: Grassmannian Projection Ceilings, Tightness Breaking, Exact Algebraic Optima, Lean 4 Certificates, and Quantized Erasure Phase Diagrams"
     authors:
       - "Jordan D. Endres"
-    id: "https://doi.org/10.5281/zenodo.25201450"
+    id: "https://doi.org/10.5281/zenodo.25509356"
     type: "article"
     location: "Sections 2-4 (Theorems 1-7: Grassmannian Monotonicity Tower, Rank-2 Infinite Family (d,d+2), Petersen (5,10) ETF Catastrophe, Init-Only Lean 4.36.0 Certificates, and Exact Optima (5,12) & (4,14))"
     relationship: "formalizes"
