@@ -23,10 +23,15 @@ import pytest
 
 from erasure_frames.core import (
     EXTENDED_INSTANCES,
+    M_R_3_7_UB,
+    M_R_3_8_EXACT,
     P65_INSTANCES,
+    PHI_TILDE_3_7_UB,
+    PHI_TILDE_3_8_EXACT,
     all_subsets,
     audit_kkt,
     eval_volumes_and_grads,
+    gamma_rank2,
     normalize_cols,
     smooth_min_obj_and_grad,
     tower_projection_ub,
@@ -209,3 +214,53 @@ def test_pillar3_phase_diagram_integrity() -> None:
         ci = p3["cases"][ckey]["bootstrap_ci"][f"e{max_e}_4bit"]
         assert ci["p60_etf_over_p65_opt"]["ratio_ci95_lo"] > 1.05
         assert ci["vandermonde_over_p65_opt"]["ratio_ci95_lo"] > 2.0
+
+
+def test_hendren_parseval_ceilings_and_strict_unit_norm_gap() -> None:
+    """Verify Hendren (Dec 1, 10.5281/zenodo.24698146) exact (3,7)/(3,8) Parseval optima,
+    their propagation through the monotonicity tower across all 20 instances, and the
+    strict gap between Parseval and unit-norm optima at (3,7) and (3,8).
+    """
+    # 1. Exact Phi_tilde(d, n) == rho_R(d, n) = C(n, d) * M_R(d, n) checks
+    for k in range(3, 12):
+        m_r_2k = (2.0 / k * math.sin(math.pi / k)) ** 2
+        assert abs(gamma_rank2(k) - math.comb(k, 2) * m_r_2k) < 1e-15
+    assert abs(PHI_TILDE_3_7_UB - 35.0 * M_R_3_7_UB) < 1e-15
+    assert abs(PHI_TILDE_3_8_EXACT - 56.0 * (37.0 - 12.0 * math.sqrt(2.0)) / 5405.0) < 1e-15
+
+    # 2. Direct verification of Hendren's closed-form (3,8) Parseval optimizer (§6.2 of 24698146)
+    t8 = (10.0 - 4.0 * math.sqrt(2.0)) / 17.0
+    a, b, c = 2.0 - 5.0 * t8, 2.0 * t8 - 1.0, 1.0 - t8
+    d_c, e_c, f_c = (6.0 - 7.0 * t8) / 8.0, (11.0 * t8 - 6.0) / 4.0, (3.0 * t8 - 2.0) / 2.0
+    X8 = np.array([[a, b, a, t8, -t8], [c, d_c, -t8, e_c, f_c], [-t8, d_c, c, -f_c, -e_c]], dtype=float)
+    B8 = np.hstack([np.eye(3), X8])
+    S8 = B8 @ B8.T
+    det_s8 = float(np.linalg.det(S8))
+    min_sq_minor_8 = min(float(np.linalg.det(B8[:, list(s)]) ** 2) / det_s8 for s in itertools.combinations(range(8), 3))
+    assert abs(min_sq_minor_8 - M_R_3_8_EXACT) < 1e-14
+    # Strictly unequal column norms in a [4, 2, 2] orbit -> strict gap U_R(3,8) < (8/3)^3 M_R(3,8)
+    col_norms_sq = np.sort(np.diag(B8.T @ np.linalg.inv(S8) @ B8))
+    assert abs(float(np.sum(col_norms_sq)) - 3.0) < 1e-13
+    assert float(col_norms_sq[-1] - col_norms_sq[0]) > 0.12
+
+    # 3. Verify frontier_summary.json & exact_algebraic_catalog.json parity against updated Tower UBs
+    summ = json.loads((ROOT / "artifacts" / "frontier_summary.json").read_text(encoding="utf-8"))
+    cat = json.loads((ROOT / "artifacts" / "exact_algebraic_catalog.json").read_text(encoding="utf-8"))
+    cat_by_dn = {(int(r["d"]), int(r["n"])): r for r in cat["tower_table"]}
+    hendren_37_cells = {(3, 7), (4, 7)}
+    hendren_38_cells = {(3, 8), (5, 8), (3, 9), (4, 9), (5, 9), (4, 10), (5, 10)}
+
+    for rec in summ:
+        d, n = int(rec["d"]), int(rec["n"])
+        tub, tsrc = tower_projection_ub(d, n)
+        assert abs(float(rec["unconstrained"]["tower_ub"]) - tub) < 1e-12
+        assert rec["unconstrained"]["tower_source"] == tsrc
+        assert abs(float(rec["unconstrained"]["ratio_to_tower"]) - float(rec["unconstrained"]["min_vol"]) / tub) < 1e-10
+        assert abs(float(cat_by_dn[(d, n)]["tower_ub"]) - tub) < 1e-12
+        assert cat_by_dn[(d, n)]["tower_source"] == tsrc
+        if (d, n) in hendren_37_cells:
+            assert tsrc == "Tower rho_R(3,7) [Hendren]"
+            assert float(rec["unconstrained"]["min_vol"]) < tub - 1e-3
+        elif (d, n) in hendren_38_cells:
+            assert tsrc == "Tower rho_R(3,8) [Hendren]"
+            assert float(rec["unconstrained"]["min_vol"]) < tub - 5e-4

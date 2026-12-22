@@ -3,14 +3,15 @@
   "@type": "SoftwareSourceCode",
   "name": "erasure-frames-frontier",
   "description": "Formal, analytic, algebraic, and empirical study of erasure-robust measurement frames V_min(d,n) (MinMax Arena P65): Grassmannian projection monotonicity ceilings, 29 Init-only Lean 4.36.0 theorems + 6 failing negative controls, exact closed-form algebraic frames for (5,12) and (4,14), +1.602% open record on (5,14), sm_89 CUDA + Clarabel SQP 20-instance frontier, and dual-regime quantized erasure phase diagrams.",
-  "version": "1.0.0",
-  "datePublished": "2026-12-14",
+  "version": "1.1.0",
+  "datePublished": "2026-12-21",
+  "dateModified": "2026-12-21",
   "license": [
     "https://spdx.org/licenses/MIT",
     "https://spdx.org/licenses/CC0-1.0",
     "https://spdx.org/licenses/CC-BY-4.0"
   ],
-  "identifier": "https://doi.org/10.5281/zenodo.25201451",
+  "identifier": "https://doi.org/10.5281/zenodo.25201450",
   "codeRepository": "https://github.com/inSeas0n/erasure-frames-frontier",
   "url": "https://github.com/inSeas0n/erasure-frames-frontier",
   "author": [

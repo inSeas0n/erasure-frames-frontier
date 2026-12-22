@@ -61,7 +61,7 @@
     <path d="M -8.0 0 A 8.0 8.0 0 0 1 0 -8.0" fill="none" stroke="#34A853" stroke-width="3.4"/>
     <circle cx="0" cy="0" r="3.7" fill="#141619"/>
   </g>
-  <text x="226" y="55.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.2" font-weight="700" letter-spacing="0.7" fill="#6FE8B0">LEAN 4.36.0 · SM_89 CUDA + CLARABEL SQP · P65 · v1.0.0</text>
+  <text x="226" y="55.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.2" font-weight="700" letter-spacing="0.7" fill="#6FE8B0">LEAN 4.36.0 · SM_89 CUDA + CLARABEL SQP · P65 · v1.1.0</text>
   <text x="198" y="106" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="33.5" font-weight="800" letter-spacing="-0.6" fill="#F0F2F5">Erasure-Robust Measurement Frames</text>
   <text x="198" y="137" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18.0" font-weight="500" fill="#C7CDD6">Universal Grassmannian Volume Tower</text>
   <text x="198" y="170" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18.0" font-weight="500" fill="#C7CDD6">Exact (5,12) &amp; (4,14) · +1.602% Live (5,14) Record</text>

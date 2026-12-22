@@ -123,10 +123,10 @@
       "v_min": 0.09121432095132621,
       "cb_ub": 0.36296296296296304,
       "rank2_ub": 0.15123456790123457,
-      "tower_ub": 0.15123456790123457,
-      "tower_source": "Rank-2 gamma(6)",
-      "cb_sharpening_factor": 2.4,
-      "saturation_pct": 60.31
+      "tower_ub": 0.09565855035394417,
+      "tower_source": "Tower rho_R(3,7) [Hendren]",
+      "cb_sharpening_factor": 3.794,
+      "saturation_pct": 95.35
     },
     {
       "d": 4,
@@ -134,10 +134,10 @@
       "v_min": 0.06907824813466777,
       "cb_ub": 0.26796875,
       "rank2_ub": 0.1116536458333333,
-      "tower_ub": 0.1116536458333333,
-      "tower_source": "Rank-2 gamma(6)",
-      "cb_sharpening_factor": 2.4,
-      "saturation_pct": 61.87
+      "tower_ub": 0.07062291412849783,
+      "tower_source": "Tower rho_R(3,7) [Hendren]",
+      "cb_sharpening_factor": 3.794,
+      "saturation_pct": 97.81
     },
     {
       "d": 5,
@@ -156,10 +156,10 @@
       "v_min": 0.06603517678296333,
       "cb_ub": 0.33862433862433855,
       "rank2_ub": 0.10928187156934714,
-      "tower_ub": 0.0703,
-      "tower_source": "Tower Phi_tilde(3,8)",
-      "cb_sharpening_factor": 4.817,
-      "saturation_pct": 93.93
+      "tower_ub": 0.07027150356514682,
+      "tower_source": "Tower rho_R(3,8) [Hendren]",
+      "cb_sharpening_factor": 4.819,
+      "saturation_pct": 93.97
     },
     {
       "d": 4,
@@ -178,10 +178,10 @@
       "v_min": 0.03796172430143696,
       "cb_ub": 0.18724571428571432,
       "rank2_ub": 0.06042850370298622,
-      "tower_ub": 0.038873088000000014,
-      "tower_source": "Tower Phi_tilde(3,8)",
-      "cb_sharpening_factor": 4.817,
-      "saturation_pct": 97.66
+      "tower_ub": 0.0388573306113836,
+      "tower_source": "Tower rho_R(3,8) [Hendren]",
+      "cb_sharpening_factor": 4.819,
+      "saturation_pct": 97.7
     },
     {
       "d": 3,
@@ -189,10 +189,10 @@
       "v_min": 0.05662417269443988,
       "cb_ub": 0.32142857142857145,
       "rank2_ub": 0.08237621779128351,
-      "tower_ub": 0.06673007812500002,
-      "tower_source": "Tower Phi_tilde(3,8)",
-      "cb_sharpening_factor": 4.817,
-      "saturation_pct": 84.86
+      "tower_ub": 0.06670302877472922,
+      "tower_source": "Tower rho_R(3,8) [Hendren]",
+      "cb_sharpening_factor": 4.819,
+      "saturation_pct": 84.89
     },
     {
       "d": 4,
@@ -200,10 +200,10 @@
       "v_min": 0.020111004835981758,
       "cb_ub": 0.20340401785714285,
       "rank2_ub": 0.06564316034239076,
-      "tower_ub": 0.042227627563476575,
-      "tower_source": "Tower Phi_tilde(3,8)",
-      "cb_sharpening_factor": 4.817,
-      "saturation_pct": 47.63
+      "tower_ub": 0.04221051039650833,
+      "tower_source": "Tower rho_R(3,8) [Hendren]",
+      "cb_sharpening_factor": 4.819,
+      "saturation_pct": 47.64
     },
     {
       "d": 5,
@@ -211,10 +211,10 @@
       "v_min": 0.015060196660834626,
       "cb_ub": 0.1499657142857143,
       "rank2_ub": 0.04839738925723787,
-      "tower_ub": 0.031133585250000012,
-      "tower_source": "Tower Phi_tilde(3,8)",
-      "cb_sharpening_factor": 4.817,
-      "saturation_pct": 48.37
+      "tower_ub": 0.03112096510513767,
+      "tower_source": "Tower rho_R(3,8) [Hendren]",
+      "cb_sharpening_factor": 4.819,
+      "saturation_pct": 48.39
     },
     {
       "d": 3,
@@ -233,10 +233,10 @@
       "v_min": 0.014086517486323624,
       "cb_ub": 0.18601190476190477,
       "rank2_ub": 0.0476714223329187,
-      "tower_ub": 0.03861694335937501,
-      "tower_source": "Tower Phi_tilde(3,8)",
-      "cb_sharpening_factor": 4.817,
-      "saturation_pct": 36.48
+      "tower_ub": 0.03860128980019052,
+      "tower_source": "Tower rho_R(3,8) [Hendren]",
+      "cb_sharpening_factor": 4.819,
+      "saturation_pct": 36.49
     },
     {
       "d": 5,
@@ -244,10 +244,10 @@
       "v_min": 0.011149380118858958,
       "cb_ub": 0.12698412698412698,
       "rank2_ub": 0.04098070183850518,
-      "tower_ub": 0.026362500000000004,
-      "tower_source": "Tower Phi_tilde(3,8)",
-      "cb_sharpening_factor": 4.817,
-      "saturation_pct": 42.29
+      "tower_ub": 0.026351813836930058,
+      "tower_source": "Tower rho_R(3,8) [Hendren]",
+      "cb_sharpening_factor": 4.819,
+      "saturation_pct": 42.31
     },
     {
       "d": 3,

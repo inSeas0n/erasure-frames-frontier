@@ -1,6 +1,6 @@
 [project]
 name = "erasure-frames-frontier"
-version = "1.0.0"
+version = "1.1.0"
 description = "Erasure-robust measurement frames (V_min(d,n) / MinMax Arena p65): Grassmannian projection monotonicity ceilings, Init-only Lean 4 certificates, exact algebraic frames, sm_89 CUDA + Clarabel SQP frontier, and dual-regime quantized erasure phase diagrams."
 requires-python = ">=3.11"
 dependencies = [

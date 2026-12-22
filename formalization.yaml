@@ -40,15 +40,22 @@ sources:
   - title: "Erasure-Robust Measurement Frames: Grassmannian Projection Ceilings, Tightness Breaking, Exact Algebraic Optima, Lean 4 Certificates, and Quantized Erasure Phase Diagrams"
     authors:
       - "Jordan D. Endres"
-    id: "https://doi.org/10.5281/zenodo.25201451"
+    id: "https://doi.org/10.5281/zenodo.25201450"
     type: "article"
     location: "Sections 2-4 (Theorems 1-7: Grassmannian Monotonicity Tower, Rank-2 Infinite Family (d,d+2), Petersen (5,10) ETF Catastrophe, Init-Only Lean 4.36.0 Certificates, and Exact Optima (5,12) & (4,14))"
     relationship: "formalizes"
     license: "CC-BY-4.0"
     author_endorsement: "participated"
-    note: "Release v1.0.0; Concept DOI: https://doi.org/10.5281/zenodo.25201450; Author ORCID: https://orcid.org/0009-0007-1081-324X; manuscript source at paper/erasure_frames_frontier.tex."
+    note: "Release v1.1.0; Concept DOI: https://doi.org/10.5281/zenodo.25201450 (v1.0.0 DOI: https://doi.org/10.5281/zenodo.25201451); Author ORCID: https://orcid.org/0009-0007-1081-324X; manuscript source at paper/erasure_frames_frontier.tex."
 
 related_formalizations:
+  - id: "https://github.com/NERD-NEH007/FramesLean"
+    relationship: "independent"
+    note: >-
+      Ethan Hendren's independent Lean 4 + Mathlib library (Zenodo Concept DOI
+      10.5281/zenodo.24987008; v1.0.0 DOI 10.5281/zenodo.24987009) formalizing Parseval-frame
+      max-min minors (complex (3,6), (3,7), erasure margin tau, 5/6 ceiling, deletion
+      monotonicity, and complex two-row results) accompanying 10.5281/zenodo.24987005.
   - id: "https://github.com/pmhayden/passive-quantum-memory"
     relationship: "other"
     note: >-

@@ -37,18 +37,18 @@ Across all 20 benchmarked instances (`artifacts/frontier_summary.json`), **14 of
 | `(3, 5)` | — | `0.255919631713` | `0.255919631713` | `+0.00%` | `100.00%` | `1.82e-13` | `[5]` (tight exact) |
 | `(3, 6)` | Yes | `0.221114561800` | `0.221114561800` | `+0.00%` | `100.00%` | `1.57e-16` | `[6]` (icosahedron ETF) |
 | `(4, 6)` | — | `0.140625000000` | `0.140625000000` | `+0.00%` | `100.00%` | `5.57e-11` | `[6]` (exact `9/64`) |
-| `(3, 7)` | — | `0.091214320951` | `0.076259263116` | `+19.61%` | `60.31%` | `1.24e-09` | `[2, 2, 2, 1]` |
-| `(4, 7)` | — | `0.069078248135` | `0.056300784098` | **`+22.70%`** | `61.87%` | `3.34e-09` | `[2, 2, 2, 1]` |
+| `(3, 7)` | — | `0.091214320951` | `0.076259263116` | `+19.61%` | `95.35%` | `1.24e-09` | `[2, 2, 2, 1]` |
+| `(4, 7)` | — | `0.069078248135` | `0.056300784098` | **`+22.70%`** | `97.81%` | `3.34e-09` | `[2, 2, 2, 1]` |
 | `(5, 7)` | — | `0.082651518696` | `0.082651518696` | `+0.00%` | `100.00%` | `5.80e-12` | `[7]` (tight exact) |
-| `(3, 8)` | Yes | `0.066035176783` | `0.061272695038` | `+7.77%` | `93.93%` | `2.42e-10` | `[4, 2, 2]` (240-digit) |
+| `(3, 8)` | Yes | `0.066035176783` | `0.061272695038` | `+7.77%` | `93.97%` | `2.42e-10` | `[4, 2, 2]` (240-digit) |
 | `(4, 8)` | Yes | `0.049783309999` | `0.049783309999` | `+0.00%` | `100.00%` | `1.83e-10` | `[8]` (Clifford FUNTF) |
-| `(5, 8)` | — | `0.037961724301` | `0.033881349448` | `+12.04%` | `97.66%` | `3.79e-09` | `[4, 2, 2]` |
-| `(3, 9)` | — | `0.056624172694` | `0.054055183285` | `+4.75%` | `84.86%` | `1.95e-09` | `[6, 3]` |
-| `(4, 9)` | — | `0.020111004836` | `0.019721940205` | `+1.97%` | `47.63%` | `1.49e-10` | `[2, 2, 2, 2, 1]` |
-| `(5, 9)` | — | `0.015060196661` | `0.014540592074` | `+3.57%` | `48.37%` | `2.25e-10` | `[2, 2, 2, 2, 1]` |
+| `(5, 8)` | — | `0.037961724301` | `0.033881349448` | `+12.04%` | `97.70%` | `3.79e-09` | `[4, 2, 2]` |
+| `(3, 9)` | — | `0.056624172694` | `0.054055183285` | `+4.75%` | `84.89%` | `1.95e-09` | `[6, 3]` |
+| `(4, 9)` | — | `0.020111004836` | `0.019721940205` | `+1.97%` | `47.64%` | `1.49e-10` | `[2, 2, 2, 2, 1]` |
+| `(5, 9)` | — | `0.015060196661` | `0.014540592074` | `+3.57%` | `48.39%` | `2.25e-10` | `[2, 2, 2, 2, 1]` |
 | `(3, 10)` | Yes | `0.056587557222` | `0.056587557222` | `+0.00%` | `100.00%` | `3.36e-17` | `[10]` (tight exact) |
-| `(4, 10)` | Yes | `0.014086517486` | `0.012328650538` | `+14.26%` | `36.48%` | `4.58e-14` | `[5, 5]` |
-| `(5, 10)` | Yes | `0.011149380119` | `0.011135497279` | `+0.12%` | `42.29%` | `1.27e-10` | `[4, 4, 2]` |
+| `(4, 10)` | Yes | `0.014086517486` | `0.012328650538` | `+14.26%` | `36.49%` | `4.58e-14` | `[5, 5]` |
+| `(5, 10)` | Yes | `0.011149380119` | `0.011135497279` | `+0.12%` | `42.31%` | `1.27e-10` | `[4, 4, 2]` |
 | `(3, 12)` | Yes | `0.018918674101` | `0.017817656501` | `+6.18%` | `45.06%` | `4.06e-13` | `[3, 3, 3, 3]` |
 | `(4, 12)` | Yes | `0.006130990397` | `0.005673740895` | `+8.06%` | `21.80%` | `2.34e-10` | `[4, 4, 4]` |
 | **`(5, 12)`** | Yes | **`0.006479851665`** | `0.005202160359` | **`+24.56%`** | `35.15%` | `1.36e-14` | `[6, 6]` (exact biquadratic) |
@@ -59,7 +59,7 @@ Across all 20 benchmarked instances (`artifacts/frontier_summary.json`), **14 of
 
 ## Prior Art Attribution
 
-We transparently build on and credit `zzzcy` (`#308`, Oct 6, 2026) for the four finite-instance computer-assisted proofs on `(3, 6)`, `(3, 8)` 9-decimal grid, `(3, 10)`, and `(4, 8)`, and Joost de Winter for the seven live open MinMax Arena `P65` benchmark records (snapshot `2026-12-14`).
+We transparently credit **Ethan Hendren** ([`10.5281/zenodo.24698146`](https://doi.org/10.5281/zenodo.24698146), Dec 1, 2026; [`10.5281/zenodo.24987005`](https://doi.org/10.5281/zenodo.24987005), Dec 8, 2026; and [`FramesLean`](https://doi.org/10.5281/zenodo.24987009)) for prior Parseval-frame duality, link/projection and deletion monotonicity, exact rank-2, `(d, d + 2)`, `(3, 6)`, `(3, 7)`, and `(3, 8)` optima, and the unit-vector transfer theorem (`Thm. 5.6`), whose exact `(3, 7)` and `(3, 8)` Parseval optima tighten 9 rows above; **M. Fincher** (`arXiv:1608.06011`) for `(d, d + 1)` and **J. Cahill & P. G. Casazza** (2023) for Parseval total volume; **`zzzcy`** (`#308`, Oct 6, 2026) for the four finite-instance computer-assisted proofs on `(3, 6)`, `(3, 8)` 9-decimal grid, `(3, 10)`, and `(4, 8)`; and **Joost de Winter** for the seven live open MinMax Arena `P65` benchmark records (snapshot `2026-12-14`).
 
 ---
 
@@ -85,7 +85,7 @@ erasure-frames-frontier/
 │   ├── FRONTIER.md                    # Exact constructions, 20-instance map & repo layout
 │   ├── PROOFS.md                      # Pillar I analytic theorems, Lean 4.36.0 suite & reproduction
 │   └── BENCHMARKS.md                  # Pillar III quantized 768-dim erasure phase diagram
-├── paper/                             # 10-page LaTeX monograph source (erasure_frames_frontier.tex)
+├── paper/                             # 9-page LaTeX monograph source (erasure_frames_frontier.tex)
 ├── tests/test_erasure_frames.py       # Automated verification suite (pytest)
 ├── llms.txt / AGENTS.md               # Machine discovery card & agent verification invariants
 └── SHA256SUMS.txt                     # LF-only cryptographic checksums of all tracked artifacts

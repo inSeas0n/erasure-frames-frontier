@@ -44,14 +44,23 @@ EXTENDED_INSTANCES: tuple[tuple[int, int], ...] = (
     (5, 9),
 )
 
-# Known exact Grassmannian invariants \tilde{\Phi}(d, n) (unweighted Plucker ratio)
-# \tilde{\Phi}(3, 10) = 6(3 - sqrt(5))/25 (from zzzcy 2026 unweighted dual)
-# \tilde{\Phi}(4, 8)  = (35/8) * a^2      (from zzzcy 2026 unweighted dual; a^8 - 4a^7 + ... = 0)
+# Known exact / certified Grassmannian invariants \tilde{\Phi}(d, n) = \rho_\R(d, n) = C(n, d) M_\R(d, n)
+# (whitening equivalence & monotonicity established by Hendren, 10.5281/zenodo.24698146 Prop. 2.1
+# and 10.5281/zenodo.24987005 Lemmas 2.1-2.3 & Thm. 5.6; unweighted (3,10)/(4,8) duals by zzzcy 2026):
+#   - \rho_\R(3, 7): Hendren (Dec 1, 2026, Thm. 1.1) proves 0.086775419035 < sqrt(M_\R(3,7)) < 0.086775419051;
+#     we use the outward-rounded upper endpoint for strictly sound certified upper bounds.
+#   - \rho_\R(3, 8): Hendren (Dec 1, 2026, Thm. 1.1) proves exact M_\R(3, 8) = (37 - 12*sqrt(2)) / 5405,
+#     sharpening the looser zzzcy (Oct 2026, Sec. 2) unweighted bound 0.0703 / CB(3, 8).
+#   - \tilde{\Phi}(3, 10) = 6(3 - sqrt(5))/25 (zzzcy 2026 unweighted dual).
+#   - \tilde{\Phi}(4, 8)  = (35/8) * a^2      (zzzcy 2026 unweighted dual; deg-8 Clifford root).
+M_R_3_7_UB: float = 0.086775419051**2
+PHI_TILDE_3_7_UB: float = math.comb(7, 3) * M_R_3_7_UB
+M_R_3_8_EXACT: float = (37.0 - 12.0 * math.sqrt(2.0)) / 5405.0
+PHI_TILDE_3_8_EXACT: float = math.comb(8, 3) * M_R_3_8_EXACT
+PHI_TILDE_3_8_UB: float = PHI_TILDE_3_8_EXACT
 PHI_TILDE_3_10: float = 6.0 * (3.0 - math.sqrt(5.0)) / 25.0
 V_MIN_4_8_EXACT: float = 0.049783309999360072979420928838
 PHI_TILDE_4_8: float = (35.0 / 8.0) * V_MIN_4_8_EXACT
-# From zzzcy 2026 §2 unweighted b_S=1 certificate on all 135 classes: V < 0.0703 on CB(3,8) = 512/(27*56)
-PHI_TILDE_3_8_UB: float = 0.0703 / (((8.0 / 3.0) ** 3) / math.comb(8, 3))
 
 
 def cauchy_binet_ub(d: int, n: int) -> float:
@@ -60,27 +69,33 @@ def cauchy_binet_ub(d: int, n: int) -> float:
 
 
 def gamma_rank2(k: int) -> float:
-    """Exact rank-2 Grassmannian ratio Phi_tilde(2, k) = 2(k-1)/k * sin^2(pi/k)."""
+    """Exact rank-2 Grassmannian ratio Phi_tilde(2, k) = rho_R(2, k) = 2(k-1)/k * sin^2(pi/k)
+    (Hendren, 10.5281/zenodo.24698146 Prop. 2.1).
+    """
     if k <= 2:
         return 1.0
     return float((2.0 * (k - 1) / k) * (math.sin(math.pi / k) ** 2))
 
 
 def rank2_projection_ub(d: int, n: int) -> float:
-    """Universal Rank-2 Projection & Duality Ceiling: gamma(max(d, n-d)+2) * CB(d, n)."""
+    """Universal Rank-2 Projection & Duality Ceiling: gamma(max(d, n-d)+2) * CB(d, n)
+    (via Hendren 10.5281/zenodo.24698146 Prop. 2.1 & 10.5281/zenodo.24987005 Lemmas 2.1-2.3, Thm. 5.6).
+    """
     k_star = max(d, n - d) + 2
     return gamma_rank2(k_star) * cauchy_binet_ub(d, n)
 
 
 def tower_projection_ub(d: int, n: int) -> tuple[float, str]:
-    """Sharpest certified upper bound from the Universal Grassmannian Monotonicity Tower.
+    """Sharpest certified upper bound from the Grassmannian / Parseval Monotonicity Tower.
 
     Uses exact monotonicity Phi_tilde(a, a+b) <= Phi_tilde(a', a'+b') for a >= a', b >= b'
-    (plus duality Phi_tilde(a, a+b) = Phi_tilde(b, a+b)) across:
-      - Exact Rank-2 family: Phi_tilde(2, k) = gamma(k)
-      - Proven (3, 10) unweighted Plucker constant: Phi_tilde(3, 10) = 6(3-sqrt(5))/25
-      - Proven (4, 8) unweighted Plucker constant: Phi_tilde(4, 8) = (35/8) * V_min(4,8)
-      - Proven (3, 8) unweighted Plucker upper bound: Phi_tilde(3, 8) <= 0.0703 / CB(3,8)
+    and duality Phi_tilde(a, a+b) = Phi_tilde(b, a+b) (Hendren 10.5281/zenodo.24698146 Prop. 2.1;
+    10.5281/zenodo.24987005 Lemmas 2.1-2.3 & Thm. 5.6) across:
+      - Exact Rank-2 family: Phi_tilde(2, k) = rho_R(2, k) = gamma(k) (Hendren Dec 1, Prop. 2.1)
+      - Certified (3, 7) real Parseval optimum: rho_R(3, 7) <= 35 * 0.086775419051^2 (Hendren Dec 1, Thm. 1.1)
+      - Exact (3, 8) real Parseval optimum: rho_R(3, 8) = 56*(37 - 12*sqrt(2))/5405 (Hendren Dec 1, Thm. 1.1)
+      - Proven (3, 10) unweighted Plucker constant: Phi_tilde(3, 10) = 6(3-sqrt(5))/25 (zzzcy Oct 2026)
+      - Proven (4, 8) unweighted Plucker constant: Phi_tilde(4, 8) = (35/8) * V_min(4,8) (zzzcy Oct 2026)
     Returns (upper_bound_on_V_min, binding_source_label).
     """
     a, b = min(d, n - d), max(d, n - d)
@@ -91,9 +106,12 @@ def tower_projection_ub(d: int, n: int) -> tuple[float, str]:
     candidates: list[tuple[float, str]] = []
     # Rank-2 family: (2, b+2) since a >= 2 and b >= b
     candidates.append((gamma_rank2(b + 2), f"Rank-2 gamma({b + 2})"))
+    # (3, 7) has (a', b') = (3, 4)
+    if a >= 3 and b >= 4:
+        candidates.append((PHI_TILDE_3_7_UB, "Tower rho_R(3,7) [Hendren]"))
     # (3, 8) has (a', b') = (3, 5)
     if a >= 3 and b >= 5:
-        candidates.append((PHI_TILDE_3_8_UB, "Tower Phi_tilde(3,8)"))
+        candidates.append((PHI_TILDE_3_8_EXACT, "Tower rho_R(3,8) [Hendren]"))
     # (3, 10) has (a', b') = (3, 7)
     if a >= 3 and b >= 7:
         candidates.append((PHI_TILDE_3_10, "Tower Phi_tilde(3,10)"))

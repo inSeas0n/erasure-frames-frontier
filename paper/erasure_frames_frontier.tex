@@ -22,17 +22,17 @@
 \newcommand{\Phit}{\widetilde{\Phi}}
 
 \jdCategory{DISCRETE GEOMETRY, ERASURE FRAMES \& FORMAL VERIFICATION}
-\jdVersion{v1.0.0}
-\jdDate{December 14, 2026}
+\jdVersion{v1.1.0}
+\jdDate{December 21, 2026}
 \jdVerify{29 Init-Only Lean~4.36.0 Thms $\cdot$ 6 Neg.\ Ctrls}
 \jdLicense{MIT / CC0-1.0 / CC-BY-4.0}
 \jdMetric{+1.60\% (5,14) Record $\cdot$ 14/20 Break Tightness}
 \jdRunningTitle{Erasure-Robust Measurement Frames (P65)}
 \jdTitle{Erasure-Robust Measurement Frames: Grassmannian Projection Ceilings, Tightness Breaking, Exact Algebraic Optima, Init-Only Lean~4 Certificates, and Quantized Erasure Phase Diagrams}
 \jdRepo{https://github.com/inSeas0n/erasure-frames-frontier}{github.com/inSeas0n/erasure-frames-frontier}
-\jdDoi{https://doi.org/10.5281/zenodo.25201451}{10.5281/zenodo.25201451}
+\jdDoi{https://doi.org/10.5281/zenodo.25201450}{10.5281/zenodo.25201450}
 \jdWeb{https://jordanendres.com/papers/erasure-frames-frontier}{jordanendres.com/papers/erasure-frames-frontier}
-\jdSummary{Maximal $(n-d)$-channel erasure robustness for $n$ unit-norm measurement directions in $\R^d$ is governed by the maximin squared normalized volume $\Vmin(d,n) = \max_{v_j \in S^{d-1}} \min_{|S|=d} \det(V_S^\top V_S)$ (MinMax Arena \texttt{P65}). Here we establish a unified analytic, algebraic, formal, and empirical theory across three pillars. First, we introduce the scale-invariant Grassmannian invariant $\Phit(d,n)$ and prove the Universal Grassmannian Volume-Ratio Monotonicity Tower, sharpening Cauchy--Binet by up to $8.14\times$, globally solving $(d,d+2)$ for all $d \ge 2$ and $(3,6)$ with zero enumeration, proving John/Forster weighted-tightness KKT, Heilbronn simplex equivalence, and the Petersen $(5,10)$ ETF catastrophe ($90/252$ zero minors), backed by $29$ pure \texttt{Init}-only Lean~4.36.0 theorems and $6$ failing negative controls. Second, a zero-toolkit NVRTC~13.0 \texttt{sm\_89} FP64 Riemannian L-BFGS engine paired with Clarabel minimax SQP across $20$ instances shows $14/20$ strictly break uniform tightness (by up to $+24.56\%$), derives exact closed-form algebraic constructions for open benchmarks $(5,12)$ and $(4,14)$, determines $(3,8)$ to $240$ digits, and sets a new $+1.60\%$ open record on $(5,14)$ ($0.000588357675$). Third, on $768$-dim \texttt{embeddinggemma-2} vectors under quantized maximal erasures, Bennett Wiener MMSE cuts $4$-bit MSE by $1.94\times$--$3.47\times$ and raises \texttt{Recall@5} by $+7.1\%$ to $+13.5\%$.}
+\jdSummary{Maximal $(n-d)$-channel erasure robustness for $n$ unit-norm measurement directions in $\R^d$ is governed by the maximin squared normalized volume $\Vmin(d,n) = \max_{v_j \in S^{d-1}} \min_{|S|=d} \det(V_S^\top V_S)$ (MinMax Arena \texttt{P65}). Here we establish a unified analytic, algebraic, formal, and empirical theory across three pillars. First, we formulate the Grassmannian volume-ratio monotonicity tower $\Phit(d,n)$ (which after whitening coincides with Hendren's Parseval invariant $\rho_\R(d,n)$, whose duality, link/deletion monotonicity, rank-$2$, $(d,d+2)$, and $(3,6)$ projection bounds were established earlier for Parseval frames and derived independently here for unit-norm \texttt{P65} frames), propagate Hendren's exact $(3,7)$ and $(3,8)$ Parseval optima to sharpen $9$ ceilings and prove strict Parseval-vs.-unit-norm separation, and establish John/Forster weighted-tightness KKT, Heilbronn simplex equivalence, and the Petersen $(5,10)$ ETF catastrophe ($90/252$ zero minors), backed by $29$ pure \texttt{Init}-only Lean~4.36.0 theorems and $6$ failing negative controls. Second, a zero-toolkit NVRTC~13.0 \texttt{sm\_89} FP64 Riemannian L-BFGS engine paired with Clarabel minimax SQP across $20$ instances shows $14/20$ strictly break uniform tightness (by up to $+24.56\%$), derives exact closed-form algebraic constructions for open benchmarks $(5,12)$ and $(4,14)$, determines $(3,8)$ to $240$ digits, and sets a new $+1.60\%$ open record on $(5,14)$ ($0.000588357675$). Third, on $768$-dim \texttt{embeddinggemma-2} vectors under quantized maximal erasures, Bennett Wiener MMSE cuts $4$-bit MSE by $1.94\times$--$3.47\times$ and raises \texttt{Recall@5} by $+7.1\%$ to $+13.5\%$.}
 
 \begin{document}
 \jdMakeTitle
@@ -46,7 +46,7 @@
 
 \section{Introduction and Prior Art}
 
-Redundant finite frames $V = [v_1,\dots,v_n] \in \R^{d\times n}$ with $\|v_j\|_2 = 1$ enable linear signal recovery $y = V^\top x$ even when $e \le n - d$ measurement channels are erased (Fig.~\ref{fig:erasure_hero}a). Classical erasure frame theory focused primarily on low-erasure operator-norm errors: Holmes and Paulsen~\cite{holmes2004} and Bodmann and Paulsen~\cite{bodmann2005} proved that equiangular tight frames (ETFs) and $2$-uniform finite unit-norm tight frames (FUNTFs) minimize worst-case canonical-dual error for $e \in \{1, 2\}$. For maximal erasures ($e = n - d$), Alexeev, Cahill, and Mixon~\cite{alexeev2012} formalized \emph{full spark} frames ($\det(V_S)\neq 0$ for all $|S|=d$), proved NP-hardness of verifying full spark, and promoted harmonic and Vandermonde constructions; Fickus and Mixon~\cite{fickus2012} introduced numerically erasure-robust frames (NERFs) via worst-case condition numbers $\kappa(V_S)$ in asymptotic regimes, and Haikin, Zamir, and Gavish~\cite{haikin2017} analyzed random-matrix MANOVA erasure spectra.
+Redundant finite frames $V = [v_1,\dots,v_n] \in \R^{d\times n}$ with $\|v_j\|_2 = 1$ enable linear signal recovery $y = V^\top x$ even when $e \le n - d$ measurement channels are erased (Fig.~\ref{fig:erasure_hero}a). Classical erasure frame theory focused primarily on low-erasure operator-norm errors: Holmes and Paulsen~\cite{holmes2004} and Bodmann and Paulsen~\cite{bodmann2005} proved that equiangular tight frames (ETFs) and $2$-uniform finite unit-norm tight frames (FUNTFs) minimize worst-case canonical-dual error for $e \in \{1, 2\}$. For maximal erasures ($e = n - d$), Alexeev, Cahill, and Mixon~\cite{alexeev2012} formalized \emph{full spark} frames ($\det(V_S)\neq 0$ for all $|S|=d$), proved NP-hardness of verifying full spark, and promoted harmonic and Vandermonde constructions; Fickus and Mixon~\cite{fickus2012} introduced numerically erasure-robust frames (NERFs) via worst-case condition numbers $\kappa(V_S)$ in asymptotic regimes; Fincher~\cite{fincher2016} solved the unit-vector $(d, d+1)$ maximin determinant problem; Cahill and Casazza~\cite{cahill2023} studied total subframe volume and the Cauchy--Binet averaging bound for Parseval frames; and Haikin, Zamir, and Gavish~\cite{haikin2017} analyzed random-matrix MANOVA erasure spectra.
 
 However, the exact finite-$(d,n)$ maximin squared normalized volume problem
 \begin{equation}\label{eq:vmin}
@@ -57,7 +57,9 @@ However, the exact finite-$(d,n)$ maximin squared normalized volume problem
 \end{equation}
 behaves fundamentally differently from both low-erasure ETF design and qualitative full-spark Vandermonde constructions. As benchmarked on MinMax Arena \texttt{P65}~\cite{minmaxarena2026}, four finite instances were settled in October~2026 via computer-assisted chirotope enumeration and log-convex dual certificates by \texttt{zzzcy}~\cite{zzzcy2026}: the continuous optima of $(3,6)$, $(3,10)$, and $(4,8)$ (the latter via an $8\times 8$ Clifford Gram matrix over a degree-$8$ number field), and the optimal $9$-decimal grid score of $(3,8)$ (explicitly leaving the continuous optimum of $(3,8)$ open). Seven higher instances---$(3,12)$, $(4,10)$, $(4,12)$, $(4,14)$, $(5,10)$, $(5,12)$, and $(5,14)$---remain open, with live records held by Joost de Winter as of December~14, 2026~\cite{minmaxarena2026}.
 
-This paper develops a unified analytic, algebraic, formal, and empirical theory of $\Vmin(d,n)$, transparently building on and crediting ref.~\citenum{zzzcy2026} while contributing: (i)~a universal Grassmannian projection monotonicity tower solving $(d,d+2)$ for all $d\ge 2$; (ii)~the weighted-tightness KKT theorem and universal map of uniform tightness breaking; (iii)~the Heilbronn simplex equivalence and Petersen ETF catastrophe; (iv)~new exact closed-form algebraic constructions on $(5,12)$ and $(4,14)$, $240$-digit determination of $(3,8)$, and a $+1.60\%$ open-frontier breakthrough on $(5,14)$; (v)~29 Init-only Lean~4.36.0 kernel proofs; and (vi)~a statistically rigorous dual-decoder quantized erasure phase diagram on real neural embeddings.
+In parallel work on \emph{Parseval} frames ($F F^\top = I_d$, with unconstrained column norms) posted shortly prior to v1.0.0 of this preprint, Hendren established the exact real Parseval optima for $(3,6)$, $(3,7)$, and $(3,8)$ together with complement duality, the one-step projection bound, exact rank-$2$ and $(d,d+2)$ values, and a projection proof of $(3,6)$~\cite[Prop.~2.1, Thm.~1.1]{hendren2026real} (Dec.\ 1, 2026), followed by the normalized quantity $\rho_{\mathbb{F}}(d,n) = \binom{n}{d}M_{\mathbb{F}}(d,n)$, the link and deletion monotonicity steps, the uniform $5/6$ complex/real ceiling, and the unit-vector transfer inequality~\cite[Lemmas~2.1--2.3, Thm.~5.6]{hendren2026parseval} (Dec.\ 8, 2026). After whitening, our Grassmannian invariant $\Phit(d,n)$ coincides identically with Hendren's $\rho_\R(d,n)$; Section~2.1 records our independent unit-norm derivation while crediting Hendren's priority and integrating his exact $(3,7)$ and $(3,8)$ Parseval optima to sharpen $9$ bounds in Table~\ref{tab:frontier}.
+
+Crucially, the unit-norm problem~\eqref{eq:vmin} ($\|v_j\|_2=1$, free $VV^\top$) and the Parseval problem ($FF^\top = I_d$, free $\|f_j\|_2$) coincide when an optimal Parseval frame has equal column norms, but strictly diverge otherwise. Building on and crediting refs.~\citenum{zzzcy2026,hendren2026real,hendren2026parseval}, this paper contributes: (i)~the unit-norm Grassmannian tower specialization and tightened $20$-instance ceilings incorporating Hendren's $(3,7)$ and $(3,8)$ optima; (ii)~the John/Forster weighted-tightness KKT theorem, weighted Naimark self-duality criterion, and universal $20$-instance map of uniform tightness breaking; (iii)~the bi-Lipschitz Heilbronn simplex equivalence and Petersen $(5,10)$ ETF catastrophe; (iv)~new exact closed-form algebraic constructions on $(5,12)$ and $(4,14)$, $240$-digit determination of unit-norm $(3,8)$, and a $+1.60\%$ open-frontier record on $(5,14)$; (v)~$29$ pure \texttt{Init}-only Lean~4.36.0 kernel proofs; and (vi)~a dual-decoder quantized erasure phase diagram on real neural embeddings.
 
 \section{Analytic Theory of \texorpdfstring{$\Vmin(d,n)$}{V\_min(d,n)}}
 
@@ -70,14 +72,14 @@ Let $\CB(d,n) := \frac{(n/d)^d}{\binom{n}{d}}$ denote the classical Cauchy--Bine
 &\;=\; \binom{n}{d} \sup_{p \in \Gr(d,n)} \frac{\min_{|S|=d} p_S^2}{\sum_{|S|=d} p_S^2}.
 \end{aligned}
 \end{equation}
-Because $\det(VV^\top) \le (n/d)^d$ for every unit-norm frame $V$, we always have $\Vmin(d,n) \le \Phit(d,n)\,\CB(d,n)$, with equality possible only when a maximizer of $\Phit(d,n)$ admits a uniformly tight unit-norm realization.
+Because $\det(VV^\top) \le (n/d)^d$ for every unit-norm frame $V$, we always have $\Vmin(d,n) \le \Phit(d,n)\,\CB(d,n)$, with equality iff an optimal Parseval realization $F = (VV^\top)^{-1/2}V$ has equal column norms. After whitening, $\Phit(d,n)$ is identically Hendren's normalized real Parseval invariant $\rho_\R(d,n) = \binom{n}{d}M_\R(d,n)$~\cite[\S2]{hendren2026parseval}, and the unit-vector transfer inequality $\Vmin(d,n) \le (n/d)^d M_\R(d,n)$ appears in~\cite[Thm.~5.6]{hendren2026parseval}.
 
-\begin{theorem}[Universal Grassmannian Volume-Ratio Monotonicity Tower]\label{thm:tower}
+\begin{theorem}[Grassmannian / Parseval Volume-Ratio Monotonicity Tower; cf.~\cite{hendren2026real,hendren2026parseval}]\label{thm:tower}
 For all integers $2 \le d' \le d < n$:
 \begin{enumerate}
-  \item \textbf{Hodge/Jacobi Duality:} $\Phit(d,n) = \Phit(n-d,n)$.
-  \item \textbf{Orthogonal Projection Monotonicity:} $\Phit(d,n) \le \Phit(d',\, n - d + d')$.
-  \item \textbf{Column-Deletion Monotonicity:} $\Phit(d,n) \le \Phit(d,\, n - 1)$.
+  \item \textbf{Hodge/Jacobi Duality:} $\Phit(d,n) = \Phit(n-d,n)$~\cite[Prop.~2.1]{hendren2026real}.
+  \item \textbf{Orthogonal Projection Monotonicity:} $\Phit(d,n) \le \Phit(d',\, n - d + d')$ (iterating the link step~\cite[Prop.~2.1]{hendren2026real}, \cite[Lemma~2.3]{hendren2026parseval}).
+  \item \textbf{Column-Deletion Monotonicity:} $\Phit(d,n) \le \Phit(d,\, n - 1)$~\cite[Lemma~2.3]{hendren2026parseval}.
 \end{enumerate}
 Equivalently, writing $a = \min(d, n-d)$ and $b = \max(d, n-d)$, $\Phit(a, a+b)$ is jointly non-increasing in both $a$ and $b$, yielding for every $a' \le a$, $b' \le b$:
 \begin{equation}\label{eq:tower_bound}
@@ -86,7 +88,7 @@ Equivalently, writing $a = \min(d, n-d)$ and $b = \max(d, n-d)$, $\Phit(a, a+b)$
 \end{theorem}
 
 \begin{proof}
-(1)~Let $W \in \R^{d\times n}$ have full row rank $d$ and let $W^\perp \in \R^{(n-d)\times n}$ span $\ker(W)$ with rows orthonormalized after polar whitening so that $W W^\top = I_d$ and $W^\perp (W^\perp)^\top = I_{n-d}$. By Jacobi's complementary minor theorem, $|\det(W_S)| = |\det(W^\perp_{[n]\setminus S})|$ for every $|S|=d$, preserving both $\min_S p_S^2$ and $\sum_S p_S^2 = 1$.
+The Parseval-frame duality and one-step projection/deletion reductions were established earlier by Hendren~\cite[Prop.~2.1]{hendren2026real}, \cite[Lemmas~2.1--2.3]{hendren2026parseval}; we include our direct multi-step Grassmannian proof for completeness. (1)~Let $W \in \R^{d\times n}$ have full row rank $d$ and let $W^\perp \in \R^{(n-d)\times n}$ span $\ker(W)$ with rows orthonormalized after polar whitening so that $W W^\top = I_d$ and $W^\perp (W^\perp)^\top = I_{n-d}$. By Jacobi's complementary minor theorem, $|\det(W_S)| = |\det(W^\perp_{[n]\setminus S})|$ for every $|S|=d$, preserving both $\min_S p_S^2$ and $\sum_S p_S^2 = 1$.
 
 (2)~Set $r = d - d' \ge 0$. For any $r$-subset $A \subset [n]$ with $\det(W_A^\top W_A) > 0$, let $Q_A \in \R^{d\times d'}$ be an orthonormal basis for $(\operatorname{span} W_A)^\perp$ and let $W^{(A)} = Q_A^\top W_{[n]\setminus A} \in \R^{d'\times (n-r)}$. For every $d'$-subset $T \subset [n]\setminus A$, $\det(W_{A\cup T})^2 = \det(W_A^\top W_A)\det(W^{(A)}_T)^2$. Summing over all $T$ and applying~\eqref{eq:phitilde} to $W^{(A)}$ gives
 \begin{align*}
@@ -99,7 +101,7 @@ Equivalently, writing $a = \min(d, n-d)$ and $b = \max(d, n-d)$, $\Phit(a, a+b)$
 (3)~Apply (1), then (2) with $r=1$ on $(n-d,n)$, then (1) again: $\Phit(d,n) = \Phit(n-d,n) \le \Phit(n-d-1,n-1) = \Phit(d,n-1)$ (equivalently via $(n-d)\binom{n}{d} = n\binom{n-1}{d}$, verified as \texttt{tower\_\allowbreak deletion\_\allowbreak choose\_\allowbreak id}).
 \end{proof}
 
-\begin{theorem}[Exact Rank-2 Invariant and Infinite Family $(d, d+2)$]\label{thm:rank2}
+\begin{theorem}[Exact Rank-2 Invariant and Infinite Family $(d, d+2)$; cf.~\cite{hendren2026real,hendren2026parseval,fincher2016}]\label{thm:rank2}
 For every integer $k \ge 3$,
 \begin{equation}\label{eq:gamma}
 \Phit(2, k) \;=\; \gamma(k) \;:=\; \frac{2(k-1)}{k}\sin^2\!\left(\frac{\pi}{k}\right).
@@ -117,7 +119,7 @@ In particular, the following three infinite families plus the $(3,6)$ icosahedro
 \end{theorem}
 
 \begin{proof}
-Let $W = [w_1,\dots,w_k] \in \R^{2\times k}$ satisfy $\min_{i<j}\det(w_i,w_j)^2 = m > 0$. Since $W \mapsto A W$ for $A \in SL(2,\R)$ preserves every $2\times 2$ determinant and $\det(WW^\top)$, apply $A = \det(WW^\top)^{1/4}(WW^\top)^{-1/2} \in SL(2,\R)$ so that $W W^\top = c I_2$ with $c = \sqrt{\det(WW^\top)} > 0$. Writing $w_j = \rho_j u_j$ with $\|u_j\|_2 = 1$, we have $\sum_{j=1}^k \rho_j^2 = \tr(WW^\top) = 2c$. Order the $k$ projective lines cyclically with adjacent angular gaps $\Delta_1,\dots,\Delta_k > 0$, $\sum_{i=1}^k \Delta_i = \pi$. For each adjacent pair, $\rho_i^2 \rho_{i+1}^2 \sin^2(\Delta_i) \ge m$. Taking the product over $i=1,\dots,k$, applying AM--GM to $\prod \rho_i^2 \le (2c/k)^k$, and concavity of $\log\sin$ on $(0,\pi)$ to $\prod \sin^2(\Delta_i) \le \sin^{2k}(\pi/k)$, we obtain
+The Parseval values $M_\R(2,k) = \frac{4}{k^2}\sin^2(\pi/k)$, $M_\R(d,d+2)$, and the projection proof of $M_\R(3,6) = (5-\sqrt{5})/100$ were established by Hendren~\cite[Prop.~2.1]{hendren2026real} (uniqueness in~\cite[Prop.~6.4]{hendren2026parseval}; unit-vector transfer in~\cite[Thm.~5.6]{hendren2026parseval}), and $\Vmin(d,d+1)$ by Fincher~\cite{fincher2016}. For completeness in our unit-norm notation: let $W = [w_1,\dots,w_k] \in \R^{2\times k}$ satisfy $\min_{i<j}\det(w_i,w_j)^2 = m > 0$. Since $W \mapsto A W$ for $A \in SL(2,\R)$ preserves every $2\times 2$ determinant and $\det(WW^\top)$, apply $A = \det(WW^\top)^{1/4}(WW^\top)^{-1/2} \in SL(2,\R)$ so that $W W^\top = c I_2$ with $c = \sqrt{\det(WW^\top)} > 0$. Writing $w_j = \rho_j u_j$ with $\|u_j\|_2 = 1$, we have $\sum_{j=1}^k \rho_j^2 = \tr(WW^\top) = 2c$. Order the $k$ projective lines cyclically with adjacent angular gaps $\Delta_1,\dots,\Delta_k > 0$, $\sum_{i=1}^k \Delta_i = \pi$. For each adjacent pair, $\rho_i^2 \rho_{i+1}^2 \sin^2(\Delta_i) \ge m$. Taking the product over $i=1,\dots,k$, applying AM--GM to $\prod \rho_i^2 \le (2c/k)^k$, and concavity of $\log\sin$ on $(0,\pi)$ to $\prod \sin^2(\Delta_i) \le \sin^{2k}(\pi/k)$, we obtain
 \begin{align*}
 m^k &\;\le\; \left(\frac{2c}{k}\right)^{2k} \sin^{2k}\!\left(\frac{\pi}{k}\right) \\
 \implies m &\;\le\; \frac{4\sin^2(\pi/k)}{k^2}\det(WW^\top) \;=\; \frac{\gamma(k)}{\binom{k}{2}}\det(WW^\top).
@@ -125,8 +127,8 @@ m^k &\;\le\; \left(\frac{2c}{k}\right)^{2k} \sin^{2k}\!\left(\frac{\pi}{k}\right
 Equispaced unit lines in $\R^2$ achieve equality, proving~\eqref{eq:gamma}. Bound~\eqref{eq:rank2_ub} follows immediately from Theorem~\ref{thm:tower} since $(a,b) \ge (2, b)$ gives $\Phit(d,n) \le \Phit(2, b+2) = \gamma(k^*)$. For $(d, d+2)$, $k^* = d+2$ and the Naimark complement of the equispaced $(2, d+2)$ FUNTF attains $\gamma(d+2)\CB(d,d+2) = \frac{4(d+2)^{d-2}}{d^d}\sin^2(\frac{\pi}{d+2})$ (verified explicitly at $(3,5)=\frac{5(5-\sqrt{5})}{54}$, $(4,6)=\frac{9}{64}$, $(5,7)=\frac{1372}{3125}\sin^2(\frac{\pi}{7})$). For $(3,6)$, $k^* = 5$ and $\gamma(5) = \frac{8}{5}\sin^2(\frac{\pi}{5}) = 1 - \frac{1}{\sqrt{5}}$, attained with zero chirotope enumeration by the $6$-line icosahedron ETF.
 \end{proof}
 
-\begin{remark}[Propagating Proven Unweighted Duals through the Tower]
-Crucially, the October~2026 computer-assisted proofs of \texttt{zzzcy}~\cite{zzzcy2026} for $(3,10)$ and $(4,8)$ used \emph{unweighted} Cauchy--Binet ($b_S \equiv 1$), thereby certifying the exact pure Grassmannian constants $\Phit(3,10) = \frac{6(3-\sqrt{5})}{25} \approx 0.183344$ and $\Phit(4,8) = \frac{35}{8}a_{4,8}^2 \approx 0.217802$, while their unweighted $(3,8)$ certificate yields $\Phit(3,8) \le 0.0703/\CB(3,8) \approx 0.207605$. By Theorem~\ref{thm:tower}, these propagate rigorously to higher open instances: e.g.\ $\Vmin(5,10) \le \Phit(3,8)\CB(5,10) \approx 0.02636$ (cutting Rank-2 by $35.7\%$) and $\Vmin(5,12) \le \Phit(3,10)\CB(5,12) \approx 0.01843$ (cutting Cauchy--Binet by $5.45\times$).
+\begin{remark}[Propagating Hendren's Parseval Optima and Unweighted Duals; Strict Parseval--Unit Separation]
+Combining Hendren's exact real Parseval optima~\cite[Thm.~1.1]{hendren2026real} with \texttt{zzzcy}'s unweighted Cauchy--Binet duals~\cite{zzzcy2026} yields four sharp base invariants for Theorem~\ref{thm:tower}: (a)~Hendren proves $\sqrt{M_\R(3,7)} < 0.086775419051$, giving $\Phit(3,7) = \rho_\R(3,7) < 0.26354907$ and tightening Table~\ref{tab:frontier} on $(3,7)$ to $0.095659$ ($95.4\%$) and $(4,7)$ to $0.070623$ ($97.8\%$); (b)~Hendren proves the exact radical $M_\R(3,8) = (37-12\sqrt{2})/5405$, giving $\Phit(3,8) = \rho_\R(3,8) = \frac{56(37-12\sqrt{2})}{5405} \approx 0.207521$ (sharpening \texttt{zzzcy}'s unweighted bound $0.207605$ across $(3,8),(5,8),(3,9),(4,9),(5,9),(4,10),(5,10)$, e.g.\ $\Vmin(5,10) \le 0.026352$); and (c)~\texttt{zzzcy}'s unweighted duals certify $\Phit(3,10) = \frac{6(3-\sqrt{5})}{25} \approx 0.183344$ ($\Vmin(5,12) \le 0.018433$, $5.45\times$ below Cauchy--Binet) and $\Phit(4,8) = \frac{35}{8}a_{4,8}^2 \approx 0.217802$. Moreover, because Hendren's unique real Parseval optimizers for $(3,7)$ and $(3,8)$ have strictly unequal column norms (in $[2,2,2,1]$ and $[4,2,2]$ orbits matching our non-tight unit-norm optimizers in Table~\ref{tab:frontier}), ref.~\cite[Thm.~5.6]{hendren2026parseval} rigorously proves strict separation $\Vmin(3,7) < (7/3)^3 M_\R(3,7)$ and $\Vmin(3,8) < (8/3)^3 M_\R(3,8)$.
 \end{remark}
 
 \subsection{Geodesic Concavity, Weighted-Tightness KKT, and Naimark Duality}
@@ -187,7 +189,7 @@ The unique real $(5,10)$ equiangular tight frame (Gram matrix $G = I_{10} + \fra
 
 \section{Init-Only Lean~4.36.0 Kernel Verification}
 
-Rather than relying on unverified scripts, we formalize our foundational analytic, combinatorial, and algebraic theorems in Init-only Lean~4.36.0 (\texttt{lean/\allowbreak ErasureFrames.lean} and \texttt{lean/\allowbreak ErasureCertificates.lean}, zero Mathlib, zero \texttt{sorryAx}, zero custom axioms), verified strictly under \texttt{lake build} and \texttt{lean -D warningAsError=true -D warn.sorry=true}:
+Rather than relying on unverified scripts, we formalize our foundational analytic, combinatorial, and algebraic theorems in Init-only Lean~4.36.0 (\texttt{lean/\allowbreak ErasureFrames.lean} and \texttt{lean/\allowbreak ErasureCertificates.lean}, zero Mathlib, zero \texttt{sorryAx}, zero custom axioms), verified strictly under \texttt{lake build} and \texttt{lean -D warningAsError=true -D warn.sorry=true} (complementing Hendren's independent Mathlib-based \texttt{FramesLean} library~\cite{hendren2026lean}, which formalizes complex $(3,6)$, $(3,7)$, $\tau$, the $5/6$ ceiling, and deletion monotonicity):
 
 {\sloppy
 \begin{itemize}
@@ -217,18 +219,18 @@ Rather than relying on unverified scripts, we formalize our foundational analyti
 $(3,5)$ & $0.255919631713$ & $0.2559196317$ & $0.00\%$ & $0.25591963$ & $100.0\%$ & $5$ & $[5]$ \\
 $(3,6)^\star$ & $0.221114561800$ & $0.2211145618$ & $0.00\%$ & $0.22111456$ & $100.0\%$ & $10$ & $[6]$ \\
 $(4,6)$ & $0.140625000000$ & $0.1406250000$ & $0.00\%$ & $0.14062500$ & $100.0\%$ & $6$ & $[6]$ \\
-$(3,7)$ & $0.091214320951$ & $0.0762592631$ & $\mathbf{+19.61\%}$ & $0.15123457$ & $60.3\%$ & $9$ & $[2,2,2,1]$ \\
-$(4,7)$ & $0.069078248135$ & $0.0563007841$ & $\mathbf{+22.70\%}$ & $0.11165365$ & $61.9\%$ & $11$ & $[2,2,2,1]$ \\
+$(3,7)$ & $0.091214320951$ & $0.0762592631$ & $\mathbf{+19.61\%}$ & $0.09565855$ & $95.4\%$ & $9$ & $[2,2,2,1]$ \\
+$(4,7)$ & $0.069078248135$ & $0.0563007841$ & $\mathbf{+22.70\%}$ & $0.07062291$ & $97.8\%$ & $11$ & $[2,2,2,1]$ \\
 $(5,7)$ & $0.082651518696$ & $0.0826515187$ & $0.00\%$ & $0.08265152$ & $100.0\%$ & $7$ & $[7]$ \\
-$(3,8)^\star$ & $0.066035176783$ & $0.0612726950$ & $\mathbf{+7.77\%}$ & $0.07030000$ & $93.9\%$ & $12$ & $[4,2,2]$ \\
+$(3,8)^\star$ & $0.066035176783$ & $0.0612726950$ & $\mathbf{+7.77\%}$ & $0.07027150$ & $94.0\%$ & $12$ & $[4,2,2]$ \\
 $(4,8)^\star$ & $0.049783309999$ & $0.0497833100$ & $0.00\%$ & $0.04978331$ & $100.0\%$ & $20$ & $[8]$ \\
-$(5,8)$ & $0.037961724301$ & $0.0338813494$ & $\mathbf{+12.04\%}$ & $0.03887309$ & $97.7\%$ & $16$ & $[4,2,2]$ \\
-$(3,9)$ & $0.056624172694$ & $0.0540551833$ & $\mathbf{+4.75\%}$ & $0.06673008$ & $84.9\%$ & $15$ & $[6,3]$ \\
-$(4,9)$ & $0.020111004836$ & $0.0197219402$ & $\mathbf{+1.97\%}$ & $0.04222763$ & $47.6\%$ & $16$ & $[2,2,2,2,1]$ \\
-$(5,9)$ & $0.015060196661$ & $0.0145405921$ & $\mathbf{+3.57\%}$ & $0.03113359$ & $48.4\%$ & $16$ & $[2,2,2,2,1]$ \\
+$(5,8)$ & $0.037961724301$ & $0.0338813494$ & $\mathbf{+12.04\%}$ & $0.03885733$ & $97.7\%$ & $16$ & $[4,2,2]$ \\
+$(3,9)$ & $0.056624172694$ & $0.0540551833$ & $\mathbf{+4.75\%}$ & $0.06670303$ & $84.9\%$ & $15$ & $[6,3]$ \\
+$(4,9)$ & $0.020111004836$ & $0.0197219402$ & $\mathbf{+1.97\%}$ & $0.04221051$ & $47.6\%$ & $16$ & $[2,2,2,2,1]$ \\
+$(5,9)$ & $0.015060196661$ & $0.0145405921$ & $\mathbf{+3.57\%}$ & $0.03112097$ & $48.4\%$ & $16$ & $[2,2,2,2,1]$ \\
 $(3,10)^\star$ & $0.056587557222$ & $0.0565875572$ & $0.00\%$ & $0.05658756$ & $100.0\%$ & $30$ & $[10]$ \\
-$(4,10)^\star$ & $0.014086517486$ & $0.0123286505$ & $\mathbf{+14.26\%}$ & $0.03861694$ & $36.5\%$ & $25$ & $[5,5]$ \\
-$(5,10)^\star$ & $0.011149380119$ & $0.0111354973$ & $+0.13\%$ & $0.02636250$ & $42.3\%$ & $32$ & $[4,4,2]$ \\
+$(4,10)^\star$ & $0.014086517486$ & $0.0123286505$ & $\mathbf{+14.26\%}$ & $0.03860129$ & $36.5\%$ & $25$ & $[5,5]$ \\
+$(5,10)^\star$ & $0.011149380119$ & $0.0111354973$ & $+0.13\%$ & $0.02635181$ & $42.3\%$ & $32$ & $[4,4,2]$ \\
 $(3,12)^\star$ & $0.018918674101$ & $0.0178176565$ & $\mathbf{+6.18\%}$ & $0.04198254$ & $45.1\%$ & $24$ & $[3,3,3,3]$ \\
 $(4,12)^\star$ & $0.006130990397$ & $0.0056737409$ & $\mathbf{+8.06\%}$ & $0.02812659$ & $21.8\%$ & $28$ & $[4,4,4]$ \\
 $(5,12)^\star$ & $0.006479851665$ & $0.0052021604$ & $\mathbf{+24.56\%}$ & $0.01843304$ & $35.2\%$ & $126$ & $[6,6]$ \\
@@ -382,7 +384,7 @@ Table~\ref{tab:pillar3} exposes a sharp dual-regime phase diagram with explicit 
   \jdreportrow{Phase Diagram}{$256$ real $768$-dim \texttt{embeddinggemma-2} vectors ($3{,}072$ blocks), $n_{\mathrm{boot}}=5{,}000$ clustered $95\%$ CIs.}
 \end{jdreportingcard}
 
-\natavail{Code, Lean~4 proofs, and archival artifacts}{All Lean~4.36.0 proofs (\texttt{lean/\allowbreak Erasure\allowbreak Frames.lean}, \texttt{lean/\allowbreak Erasure\allowbreak Certificates.lean}, and $6$ negative controls), CUDA and Python solvers, $20$-instance frame witnesses, and Pillar~III phase-diagram telemetry are archived at \url{https://github.com/inSeas0n/erasure-frames-frontier} (Zenodo Version DOI~\href{https://doi.org/10.5281/zenodo.25201451}{\texttt{10.5281/\allowbreak zenodo.25201451}}; Concept DOI~\href{https://doi.org/10.5281/zenodo.25201450}{\texttt{10.5281/\allowbreak zenodo.25201450}}).}
+\natavail{Code, Lean~4 proofs, and archival artifacts}{All Lean~4.36.0 proofs (\texttt{lean/\allowbreak Erasure\allowbreak Frames.lean}, \texttt{lean/\allowbreak Erasure\allowbreak Certificates.lean}, and $6$ negative controls), CUDA and Python solvers, $20$-instance frame witnesses, and Pillar~III phase-diagram telemetry are archived at \url{https://github.com/inSeas0n/erasure-frames-frontier} (Zenodo Concept DOI~\href{https://doi.org/10.5281/zenodo.25201450}{\texttt{10.5281/\allowbreak zenodo.25201450}}; v1.0.0 DOI~\href{https://doi.org/10.5281/zenodo.25201451}{\texttt{10.5281/\allowbreak zenodo.25201451}}).}
 
 \natavail{AI assistance and affiliation disclaimer}{Computational tooling, symbolic derivations, Lean~4 formalization, and manuscript drafting were assisted by Gemini~4 Neon~xHigh. All mathematical proofs, exact algebraic identities, Lean~4.36.0 kernel verdicts, and empirical benchmarks were independently executed, verified, and audited by the human author. This work is independent research by Jordan~D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. This manuscript is a self-published independent preprint; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.}
 \end{naturemethods}
@@ -393,10 +395,15 @@ Table~\ref{tab:pillar3} exposes a sharp dual-regime phase diagram with explicit 
 \bibitem{alexeev2012} B.\ Alexeev, J.\ Cahill, and D.\ G.\ Mixon, \emph{Full spark frames}, J.\ Fourier Anal.\ Appl.\ \textbf{18} (2012), 1167--1194, arXiv:1110.3548.
 \bibitem{barthe1998} F.\ Barthe, \emph{On a reverse form of the Brascamp--Lieb inequality}, Invent.\ Math.\ \textbf{134} (1998), 335--361.
 \bibitem{bodmann2005} B.\ G.\ Bodmann and V.\ I.\ Paulsen, \emph{Frames, graphs and erasures}, Linear Algebra Appl.\ \textbf{404} (2005), 118--146.
+\bibitem{cahill2023} J.\ Cahill and P.\ G.\ Casazza, \emph{Optimal Parseval frames: total coherence and total volume}, Linear Multilinear Algebra \textbf{71} (2023), 2067--2092.
 \bibitem{cpz2023} A.\ Cohen, C.\ Pohoata, and D.\ Zakharov, \emph{A new upper bound for the Heilbronn triangle problem}, arXiv:2305.18253 (2023).
 \bibitem{fickus2012} M.\ Fickus and D.\ G.\ Mixon, \emph{Numerically erasure-robust frames}, Linear Algebra Appl.\ \textbf{437} (2012), 1394--1407, arXiv:1202.4525.
+\bibitem{fincher2016} M.\ Fincher, \emph{A geometric solution to a maximin problem involving determinants of sets of unit vectors in finite dimensional real or complex vector spaces}, arXiv:1608.06011 (2016).
 \bibitem{forster2002} J.\ Forster, \emph{A linear lower bound on the unbounded error probabilistic communication complexity}, J.\ Comput.\ Syst.\ Sci.\ \textbf{65} (2002), 612--625.
 \bibitem{haikin2017} M.\ Haikin, R.\ Zamir, and M.\ Gavish, \emph{Random subsets of structured deterministic frames have MANOVA spectra}, PNAS \textbf{114} (2017), E5024--E5033, arXiv:1701.01211.
+\bibitem{hendren2026real} E.\ Hendren, \emph{Optimal worst-minor designs for six, seven, and eight real Parseval measurements}, preprint, Dec.\ 1, 2026, doi:\href{https://doi.org/10.5281/zenodo.24698146}{\texttt{10.5281/\allowbreak zenodo.24698146}}.
+\bibitem{hendren2026parseval} E.\ Hendren, \emph{Erasure-robust Parseval frames: exact max--min minors and the optimality of unbiased bases}, preprint, Dec.\ 8, 2026, doi:\href{https://doi.org/10.5281/zenodo.24987005}{\texttt{10.5281/\allowbreak zenodo.24987005}}.
+\bibitem{hendren2026lean} E.\ Hendren, \emph{FramesLean: machine-checked results on frames in Lean~4 with Mathlib}, software, Dec.\ 2026, doi:\href{https://doi.org/10.5281/zenodo.24987009}{\texttt{10.5281/\allowbreak zenodo.24987009}} (Concept \texttt{10.5281/\allowbreak zenodo.24987008}).
 \bibitem{holmes2004} R.\ B.\ Holmes and V.\ I.\ Paulsen, \emph{Optimal frames for erasures}, Linear Algebra Appl.\ \textbf{377} (2004), 31--51.
 \bibitem{kps1982} J.\ Koml\'os, J.\ Pintz, and E.\ Szemer\'edi, \emph{A lower bound for Heilbronn's problem}, J.\ London Math.\ Soc.\ \textbf{25} (1982), 13--24.
 \bibitem{lefmann2003} H.\ Lefmann, \emph{On Heilbronn's problem in higher dimension}, Combinatorica \textbf{23} (2003), 669--680.

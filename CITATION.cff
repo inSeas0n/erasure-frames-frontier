@@ -2,16 +2,16 @@ cff-version: 1.2.0
 message: "If you use this software, Lean 4 formalization, exact algebraic constructions, frame witnesses, or preprint, please cite it as below. Code is MIT-licensed; datasets and witnesses are CC0-1.0; manuscript and docs are CC-BY-4.0."
 title: "Erasure-Robust Measurement Frames: Grassmannian Projection Ceilings, Tightness Breaking, Exact Algebraic Optima, Lean 4 Certificates, and Quantized Erasure Phase Diagrams"
 type: software
-version: "1.0.0"
-date-released: "2026-12-14"
-doi: "10.5281/zenodo.25201451"
+version: "1.1.0"
+date-released: "2026-12-21"
+doi: "10.5281/zenodo.25201450"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25201451"
-    description: "Zenodo archival DOI for v1.0.0"
   - type: doi
     value: "10.5281/zenodo.25201450"
     description: "Zenodo concept DOI representing all versions (latest release)"
+  - type: doi
+    value: "10.5281/zenodo.25201451"
+    description: "Zenodo archival DOI for v1.0.0"
 license:
   - MIT
   - CC0-1.0
